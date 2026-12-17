@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/estudos", "destination": "/qualidade", "permanent": true },
+    { "source": "/material-brita-0", "destination": "/materiais/brita-0", "permanent": true },
+    { "source": "/material-brita-1", "destination": "/materiais/brita-1", "permanent": true },
+    { "source": "/material-po-de-pedra", "destination": "/materiais/po-de-pedra", "permanent": true },
+    { "source": "/material-bica-corrida", "destination": "/materiais/bica-corrida", "permanent": true },
+    { "source": "/material-pedra-de-mao", "destination": "/materiais/pedra-de-mao", "permanent": true }
+  ]
+}
