@@ -77,6 +77,7 @@
             </div>
           </div>
         </div>
+        <a class="nav__link" href="/calculadora">Calculadora</a>
         <a class="nav__link" href="/qualidade">Qualidade &amp; Laudos</a>
         <a class="nav__link" href="/empresa">A Brasil Terra</a>
         <a class="nav__link" href="/contato">Contato</a>
@@ -116,6 +117,7 @@
             <a href="/materiais/bica-corrida">Bica Corrida <span>Graduado</span></a>
             <a href="/materiais/pedra-de-mao">Pedra de Mão <span>Rocha graúda</span></a>
           </div>
+          <a class="mobile-nav__link" href="/calculadora">Calculadora m³ ↔ t</a>
           <a class="mobile-nav__link" href="/qualidade">Qualidade &amp; Laudos</a>
           <a class="mobile-nav__link" href="/empresa">A Brasil Terra</a>
           <a class="mobile-nav__link" href="/contato">Contato &amp; Cotação</a>
@@ -280,8 +282,137 @@
       </div>
     </section>
 
+    <!-- Calculadora Integrada m³ ↔ Toneladas -->
+    <section class="section" id="calculadora">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__main">
+            <div class="eyebrow">Conversão Rápida</div>
+            <h2 class="h-section">Calculadora de m³ para toneladas (e vice-versa).</h2>
+          </div>
+          <p class="section-header__aside">Simule o volume ou o peso da sua obra utilizando os fatores operacionais da Brasil Terra e envie a estimativa diretamente para cotação.</p>
+        </div>
+
+        <div class="calc-shell" data-converter data-reveal>
+          <div class="calc-inputs">
+            <div>
+              <div class="calc-section-label">
+                <span>01 · Selecione o agregado</span>
+                <span>Fatores Brasil Terra</span>
+              </div>
+              <div class="calc-materials" role="group" aria-label="Selecionar agregado">
+                <button class="calc-mat-btn" type="button" data-calc-mat="brita-0" aria-pressed="false">
+                  <strong>Brita 0</strong>
+                  <span>1,44 t/m³</span>
+                </button>
+                <button class="calc-mat-btn is-active" type="button" data-calc-mat="brita-1" aria-pressed="true">
+                  <strong>Brita 1</strong>
+                  <span>1,43 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="po-de-pedra" aria-pressed="false">
+                  <strong>Pó de Pedra</strong>
+                  <span>1,50 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="bica-corrida" aria-pressed="false">
+                  <strong>Bica Corrida</strong>
+                  <span>1,60 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="pedra-de-mao" aria-pressed="false">
+                  <strong>Pedra de Mão</strong>
+                  <span>Sob consulta</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-section-label">
+                <span>02 · Digite em qualquer campo</span>
+                <span>Conversão bidirecional</span>
+              </div>
+              <div class="calc-fields-row">
+                <div class="calc-input-box">
+                  <label for="mat-calc-m3">Volume em metros cúbicos</label>
+                  <div class="calc-input-wrap">
+                    <input id="mat-calc-m3" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-calc-m3>
+                    <span class="calc-input-unit">m³</span>
+                  </div>
+                </div>
+
+                <div class="calc-swap-badge" aria-hidden="true">⇄</div>
+
+                <div class="calc-input-box">
+                  <label for="mat-calc-ton">Peso estimado em toneladas</label>
+                  <div class="calc-input-wrap">
+                    <input id="mat-calc-ton" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-calc-ton>
+                    <span class="calc-input-unit">ton</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-presets">
+              <span class="calc-presets__label">Atalhos rápidos:</span>
+              <button class="calc-preset-btn" type="button" data-calc-preset="10">10 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="25">25 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="50">50 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="100">100 m³</button>
+            </div>
+
+            <div class="calc-factor-bar">
+              <div class="calc-factor-bar__info">
+                <strong>Fator de conversão (t/m³)</strong>
+                <span data-calc-factor-status>Fator operacional Brasil Terra</span>
+              </div>
+              <div class="calc-factor-control">
+                <input type="text" inputmode="decimal" aria-label="Fator de conversão em toneladas por metro cúbico" data-calc-factor>
+                <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--slate-500);">t/m³</span>
+                <button class="calc-factor-reset" type="button" data-calc-reset-factor hidden>Restaurar</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-result" aria-live="polite">
+            <div>
+              <div class="calc-result__tag">
+                <span>Resumo da Conversão</span>
+                <span data-out-code>BT-02</span>
+              </div>
+              <div class="calc-result__material" data-out-name>Brita 1</div>
+
+              <div class="calc-readout-grid">
+                <div class="calc-readout">
+                  <small>Volume</small>
+                  <strong data-out-m3>10,00 m³</strong>
+                </div>
+                <div class="calc-readout">
+                  <small>Peso Estimado</small>
+                  <strong data-out-ton>14,30 t</strong>
+                </div>
+              </div>
+
+              <div class="calc-readout" style="margin-bottom:1.15rem;">
+                <small>Fator Aplicado</small>
+                <strong style="font-size:1.1rem;" data-out-factor>1,43 t/m³</strong>
+              </div>
+
+              <p class="calc-result__note" data-out-note>Cálculo estimativo baseado na massa unitária solta. O peso real pode variar conforme umidade, compactação e conferência na expedição.</p>
+            </div>
+
+            <div class="calc-result__actions">
+              <a class="btn btn--primary" href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer" data-calc-wa>
+                Cotar este volume no WhatsApp →
+              </a>
+              <a class="btn btn--ghost-light" href="/contato#cotacao" data-calc-form>
+                Levar para o formulário de cotação
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Tabela Comparativa Direta -->
-    <section class="section" id="comparativo">
+    <section class="section section--mist" id="comparativo">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__main">
@@ -383,6 +514,7 @@
           <ul class="footer__list">
             <li><a href="/">Início</a></li>
             <li><a href="/materiais">Catálogo de Materiais</a></li>
+            <li><a href="/calculadora">Calculadora m³ ↔ t</a></li>
             <li><a href="/qualidade">Qualidade &amp; Laudos Técnicos</a></li>
             <li><a href="/empresa">A Brasil Terra</a></li>
             <li><a href="/contato">Contato &amp; Cotação</a></li>

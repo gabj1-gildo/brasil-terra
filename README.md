@@ -13,6 +13,7 @@ As URLs públicas utilizam rotas limpas e profissionais (sem `.html`), configura
 - `/materiais/po-de-pedra` (`materiais/po-de-pedra.html`) — Ficha técnica individual: Pó de Pedra (EA 91,2%)
 - `/materiais/bica-corrida` (`materiais/bica-corrida.html`) — Ficha técnica individual: Bica Corrida
 - `/materiais/pedra-de-mao` (`materiais/pedra-de-mao.html`) — Ficha técnica individual: Pedra de Mão (2,680 g/cm³)
+- `/calculadora` (`calculadora.html`) — Calculadora bidirecional m³ ↔ Toneladas com fatores operacionais da Brasil Terra (`1,44`, `1,43`, `1,50`, `1,60 t/m³`)
 - `/qualidade` (`qualidade.html`) — Qualidade & Laudos Técnicos (ensaios Qualytec Engenharia e Solocap; referências ABNT, DNIT e DNER)
 - `/empresa` (`empresa.html`) — A Brasil Terra: extração própria de Arenito Arcósio, circuito de britagem e dados da unidade na BR 496 (Km 4,5)
 - `/contato` (`contato.html`) — Canais oficiais e gerador estruturado de solicitação comercial para WhatsApp e E-mail

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora m³ ↔ Toneladas | Brasil Terra Mineração</title>
+  <meta name="description" content="Converta metros cúbicos (m³) em toneladas e vice-versa para Brita 0, Brita 1, Pó de Pedra, Bica Corrida e Pedra de Mão utilizando os fatores operacionais da Brasil Terra Mineração.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Topbar Institucional -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <span class="topbar__item topbar__badge">
+          <span class="topbar__dot" aria-hidden="true"></span>
+          Extração Própria · Arenito Arcósio
+        </span>
+        <span class="topbar__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rodovia BR 496 · Km 4,5 — Pirapora/MG
+        </span>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+5538997381090">(38) 99738-1090</a>
+        </span>
+        <span class="topbar__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:brasilterramg16@yahoo.com">brasilterramg16@yahoo.com</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Principal -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="Brasil Terra Mineração — Página inicial">
+        <img class="brand__logo" src="/assets/logo.png" alt="Brasil Terra Mineração" width="204" height="26">
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav__link" href="/">Início</a>
+        <div class="nav__item--has-dropdown">
+          <a class="nav__link" href="/materiais" aria-haspopup="true">
+            Materiais
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav__dropdown" role="menu">
+            <a class="dropdown-link" href="/materiais/brita-0">
+              <span class="dropdown-link__meta"><span class="dropdown-link__title">Brita 0</span><span class="dropdown-link__sub">Concretos finos, pré-moldados e misturas</span></span>
+              <span class="dropdown-link__code">DMC 12,5 mm</span>
+            </a>
+            <a class="dropdown-link" href="/materiais/brita-1">
+              <span class="dropdown-link__meta"><span class="dropdown-link__title">Brita 1</span><span class="dropdown-link__sub">Concreto estrutural e obras civis</span></span>
+              <span class="dropdown-link__code">DMC 19,5 mm</span>
+            </a>
+            <a class="dropdown-link" href="/materiais/po-de-pedra">
+              <span class="dropdown-link__meta"><span class="dropdown-link__title">Pó de Pedra</span><span class="dropdown-link__sub">Assentamento, bases e artefatos</span></span>
+              <span class="dropdown-link__code">EA 91,2%</span>
+            </a>
+            <a class="dropdown-link" href="/materiais/bica-corrida">
+              <span class="dropdown-link__meta"><span class="dropdown-link__title">Bica Corrida</span><span class="dropdown-link__sub">Bases, sub-bases e pavimentação</span></span>
+              <span class="dropdown-link__code">GRADUADO</span>
+            </a>
+            <a class="dropdown-link" href="/materiais/pedra-de-mao">
+              <span class="dropdown-link__meta"><span class="dropdown-link__title">Pedra de Mão</span><span class="dropdown-link__sub">Contenções, gabiões e drenagem pesada</span></span>
+              <span class="dropdown-link__code">2,68 g/cm³</span>
+            </a>
+            <div class="dropdown-footer">
+              <a href="/materiais"><span>Ver catálogo técnico completo</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="nav__link is-active" href="/calculadora">Calculadora</a>
+        <a class="nav__link" href="/qualidade">Qualidade &amp; Laudos</a>
+        <a class="nav__link" href="/empresa">A Brasil Terra</a>
+        <a class="nav__link" href="/contato">Contato</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--outline btn--sm" href="/contato#cotacao">Solicitar Cotação</a>
+        <a class="btn btn--primary btn--sm" href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer">
+          Falar no WhatsApp
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-drawer" data-menu-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer Mobile -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-mobile-drawer>
+    <div class="mobile-drawer__backdrop" data-menu-close></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu principal">
+      <div class="mobile-drawer__head">
+        <img src="/assets/logo.png" alt="Brasil Terra Mineração" width="156" height="20">
+        <button class="mobile-drawer__close" type="button" aria-label="Fechar menu" data-menu-close>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__body">
+        <nav class="mobile-nav" aria-label="Navegação móvel">
+          <a class="mobile-nav__link" href="/">Início</a>
+          <a class="mobile-nav__link" href="/materiais">Catálogo de Materiais</a>
+          <div class="mobile-subnav">
+            <a href="/materiais/brita-0">Brita 0 <span>DMC 12,5 mm</span></a>
+            <a href="/materiais/brita-1">Brita 1 <span>DMC 19,5 mm</span></a>
+            <a href="/materiais/po-de-pedra">Pó de Pedra <span>EA 91,2%</span></a>
+            <a href="/materiais/bica-corrida">Bica Corrida <span>Graduado</span></a>
+            <a href="/materiais/pedra-de-mao">Pedra de Mão <span>Rocha graúda</span></a>
+          </div>
+          <a class="mobile-nav__link is-active" href="/calculadora">Calculadora m³ ↔ t</a>
+          <a class="mobile-nav__link" href="/qualidade">Qualidade &amp; Laudos</a>
+          <a class="mobile-nav__link" href="/empresa">A Brasil Terra</a>
+          <a class="mobile-nav__link" href="/contato">Contato &amp; Cotação</a>
+        </nav>
+      </div>
+      <div class="mobile-drawer__foot">
+        <div class="mobile-drawer__contact">
+          <span>Atendimento Comercial Direto</span>
+          <strong>(38) 99738-1090</strong>
+          <span>Rodovia BR 496 · Km 4,5 — Pirapora/MG</span>
+        </div>
+        <a class="btn btn--primary" href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer">Atendimento via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero__inner" data-reveal>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a>
+          <span class="breadcrumb__sep">/</span>
+          <span aria-current="page">Calculadora m³ ↔ Toneladas</span>
+        </nav>
+        <div class="eyebrow eyebrow--light">Ferramenta Técnica · Planejamento de Obra</div>
+        <h1 class="h-display">Calculadora de conversão m³ ↔ Toneladas.</h1>
+        <p class="lead">Converta instantaneamente volumes em metros cúbicos (m³) para toneladas (t) — ou vice-versa — utilizando os fatores operacionais de massa unitária solta da Brasil Terra Mineração.</p>
+      </div>
+    </section>
+
+    <!-- Calculadora Interativa -->
+    <section class="section section--mist">
+      <div class="container">
+        <div class="calc-shell" data-converter data-reveal>
+          <div class="calc-inputs">
+            <div>
+              <div class="calc-section-label">
+                <span>01 · Selecione o agregado</span>
+                <span>Linha Principal</span>
+              </div>
+              <div class="calc-materials" role="group" aria-label="Selecionar agregado">
+                <button class="calc-mat-btn" type="button" data-calc-mat="brita-0" aria-pressed="false">
+                  <strong>Brita 0</strong>
+                  <span>1,44 t/m³</span>
+                </button>
+                <button class="calc-mat-btn is-active" type="button" data-calc-mat="brita-1" aria-pressed="true">
+                  <strong>Brita 1</strong>
+                  <span>1,43 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="po-de-pedra" aria-pressed="false">
+                  <strong>Pó de Pedra</strong>
+                  <span>1,50 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="bica-corrida" aria-pressed="false">
+                  <strong>Bica Corrida</strong>
+                  <span>1,60 t/m³</span>
+                </button>
+                <button class="calc-mat-btn" type="button" data-calc-mat="pedra-de-mao" aria-pressed="false">
+                  <strong>Pedra de Mão</strong>
+                  <span>Sob consulta</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-section-label">
+                <span>02 · Digite em qualquer campo</span>
+                <span>Conversão bidirecional</span>
+              </div>
+              <div class="calc-fields-row">
+                <div class="calc-input-box">
+                  <label for="calc-m3">Volume em metros cúbicos</label>
+                  <div class="calc-input-wrap">
+                    <input id="calc-m3" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-calc-m3>
+                    <span class="calc-input-unit">m³</span>
+                  </div>
+                </div>
+
+                <div class="calc-swap-badge" aria-hidden="true">⇄</div>
+
+                <div class="calc-input-box">
+                  <label for="calc-ton">Peso estimado em toneladas</label>
+                  <div class="calc-input-wrap">
+                    <input id="calc-ton" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-calc-ton>
+                    <span class="calc-input-unit">ton</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-presets">
+              <span class="calc-presets__label">Atalhos rápidos:</span>
+              <button class="calc-preset-btn" type="button" data-calc-preset="10">10 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="25">25 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="50">50 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="100">100 m³</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="250">250 m³</button>
+            </div>
+
+            <div class="calc-factor-bar">
+              <div class="calc-factor-bar__info">
+                <strong>Fator de conversão (t/m³)</strong>
+                <span data-calc-factor-status>Fator operacional Brasil Terra</span>
+              </div>
+              <div class="calc-factor-control">
+                <input type="text" inputmode="decimal" aria-label="Fator de conversão em toneladas por metro cúbico" data-calc-factor>
+                <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--slate-500);">t/m³</span>
+                <button class="calc-factor-reset" type="button" data-calc-reset-factor hidden>Restaurar</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-result" aria-live="polite">
+            <div>
+              <div class="calc-result__tag">
+                <span>Resumo da Conversão</span>
+                <span data-out-code>BT-02</span>
+              </div>
+              <div class="calc-result__material" data-out-name>Brita 1</div>
+
+              <div class="calc-readout-grid">
+                <div class="calc-readout">
+                  <small>Volume</small>
+                  <strong data-out-m3>10,00 m³</strong>
+                </div>
+                <div class="calc-readout">
+                  <small>Peso Estimado</small>
+                  <strong data-out-ton>14,30 t</strong>
+                </div>
+              </div>
+
+              <div class="calc-readout" style="margin-bottom:1.15rem;">
+                <small>Fator Aplicado (Massa Unitária Solta)</small>
+                <strong style="font-size:1.1rem;" data-out-factor>1,43 t/m³</strong>
+              </div>
+
+              <p class="calc-result__note" data-out-note>Cálculo estimativo baseado na massa unitária solta. O peso real pode variar conforme umidade, compactação e conferência na expedição.</p>
+            </div>
+
+            <div class="calc-result__actions">
+              <a class="btn btn--primary" href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer" data-calc-wa>
+                Cotar este volume no WhatsApp →
+              </a>
+              <a class="btn btn--ghost-light" href="/contato#cotacao" data-calc-form>
+                Levar para o formulário de cotação
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela de Fatores Operacionais & Orientação Técnica -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__main">
+            <div class="eyebrow">Referência Operacional</div>
+            <h2 class="h-section">Tabela de fatores utilizados na Brasil Terra.</h2>
+          </div>
+          <p class="section-header__aside">A comercialização é realizada em metros cúbicos (m³). Utilize os fatores abaixo como referência para dimensionamento logístico e orçamentário.</p>
+        </div>
+
+        <div class="table-card" data-reveal>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Fator (t/m³)</th>
+                  <th>1 m³ equivale a</th>
+                  <th>10 toneladas equivalem a</th>
+                  <th>Ficha Técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="spec-table__product">Brita 0</td>
+                  <td class="spec-table__mono">1,44 t/m³</td>
+                  <td class="spec-table__mono">1,44 t</td>
+                  <td class="spec-table__mono">6,94 m³</td>
+                  <td><a class="btn btn--outline btn--sm" href="/materiais/brita-0">Ver Brita 0</a></td>
+                </tr>
+                <tr>
+                  <td class="spec-table__product">Brita 1</td>
+                  <td class="spec-table__mono">1,43 t/m³</td>
+                  <td class="spec-table__mono">1,43 t</td>
+                  <td class="spec-table__mono">6,99 m³</td>
+                  <td><a class="btn btn--outline btn--sm" href="/materiais/brita-1">Ver Brita 1</a></td>
+                </tr>
+                <tr>
+                  <td class="spec-table__product">Pó de Pedra</td>
+                  <td class="spec-table__mono">1,50 t/m³</td>
+                  <td class="spec-table__mono">1,50 t</td>
+                  <td class="spec-table__mono">6,67 m³</td>
+                  <td><a class="btn btn--outline btn--sm" href="/materiais/po-de-pedra">Ver Pó de Pedra</a></td>
+                </tr>
+                <tr>
+                  <td class="spec-table__product">Bica Corrida</td>
+                  <td class="spec-table__mono">1,60 t/m³</td>
+                  <td class="spec-table__mono">1,60 t</td>
+                  <td class="spec-table__mono">6,25 m³</td>
+                  <td><a class="btn btn--outline btn--sm" href="/materiais/bica-corrida">Ver Bica Corrida</a></td>
+                </tr>
+                <tr>
+                  <td class="spec-table__product">Pedra de Mão</td>
+                  <td class="spec-table__mono">Sob consulta</td>
+                  <td class="spec-table__mono">Fator manual</td>
+                  <td class="spec-table__mono">Consultar equipe</td>
+                  <td><a class="btn btn--outline btn--sm" href="/materiais/pedra-de-mao">Ver Pedra de Mão</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Executivo -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="/" aria-label="Brasil Terra Mineração">
+            <img class="footer__logo" src="/assets/logo-dark.png" alt="Brasil Terra Mineração" width="186" height="24">
+          </a>
+          <p class="footer__about">Extração própria de Arenito Arcósio, britagem em múltiplos estágios e fornecimento confiável de agregados minerais para construção civil e infraestrutura.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Institucional</h3>
+          <ul class="footer__list">
+            <li><a href="/">Início</a></li>
+            <li><a href="/materiais">Catálogo de Materiais</a></li>
+            <li><a href="/calculadora">Calculadora m³ ↔ t</a></li>
+            <li><a href="/qualidade">Qualidade &amp; Laudos Técnicos</a></li>
+            <li><a href="/empresa">A Brasil Terra</a></li>
+            <li><a href="/contato">Contato &amp; Cotação</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Linha Principal</h3>
+          <ul class="footer__list">
+            <li><a href="/materiais/brita-0">Brita 0 (DMC 12,5 mm)</a></li>
+            <li><a href="/materiais/brita-1">Brita 1 (DMC 19,5 mm)</a></li>
+            <li><a href="/materiais/po-de-pedra">Pó de Pedra (EA 91,2%)</a></li>
+            <li><a href="/materiais/bica-corrida">Bica Corrida Graduada</a></li>
+            <li><a href="/materiais/pedra-de-mao">Pedra de Mão</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Canais Comerciais</h3>
+          <div class="footer__contact-list">
+            <div>
+              <small>Telefone &amp; WhatsApp</small>
+              <a href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer">(38) 99738-1090</a>
+            </div>
+            <div>
+              <small>E-mail Corporativo</small>
+              <a href="mailto:brasilterramg16@yahoo.com">brasilterramg16@yahoo.com</a>
+            </div>
+            <div>
+              <small>Unidade Operacional</small>
+              <span>Rodovia BR 496 - Km 4,5 Margem Esquerda<br>Pirapora - MG · CEP 39270-000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Brasil Terra Mineração. Todos os direitos reservados.</span>
+        <span>Pirapora · Minas Gerais · Comercialização em m³ sob consulta comercial.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5538997381090" target="_blank" rel="noopener noreferrer" aria-label="Falar com o comercial pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.999 4.485-9.999 10.002 0 1.765.46 3.488 1.334 5.006L2 22l5.132-1.346a9.957 9.957 0 0 0 4.897 1.287h.004c5.515 0 9.998-4.485 9.998-10.001C22.031 6.485 17.547 2 12.031 2zm5.821 14.139c-.246.693-1.432 1.325-1.99 1.408-.51.076-1.155.108-1.864-.117-.43-.136-.982-.319-1.691-.625-2.976-1.285-4.919-4.281-5.068-4.48-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.179 1.038-2.478.272-.298.593-.373.791-.373.198 0 .395.002.568.01.182.009.426-.069.667.509.247.595.84 2.053.914 2.202.074.149.123.323.025.521-.099.199-.148.323-.297.496-.148.174-.312.388-.445.521-.148.148-.303.309-.13.606.173.298.768 1.267 1.649 2.053 1.133 1.01 2.088 1.323 2.385 1.472.297.149.47.124.643-.074.173-.199.741-.867.939-1.164.198-.298.395-.248.667-.149.272.099 1.73.816 2.026.965.297.149.494.223.568.347.074.124.074.719-.172 1.412z"/></svg>
+    <span>Atendimento Comercial</span>
+  </a>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
