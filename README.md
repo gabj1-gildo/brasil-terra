@@ -14,7 +14,7 @@ As URLs públicas utilizam rotas limpas e profissionais (sem `.html`), configura
 - `/materiais/bica-corrida` (`materiais/bica-corrida.html`) — Ficha técnica individual: Bica Corrida
 - `/materiais/pedra-de-mao` (`materiais/pedra-de-mao.html`) — Ficha técnica individual: Pedra de Mão (2,680 g/cm³)
 - `/qualidade` (`qualidade.html`) — Qualidade & Laudos Técnicos (ensaios Qualytec Engenharia e Solocap; referências ABNT, DNIT e DNER)
-- `/empresa` (`empresa.html`) — A Brasil Terra: extração própria de Arenito Arcósio, circuito de britagem e dados da unidade na BR 496 (Km 45)
+- `/empresa` (`empresa.html`) — A Brasil Terra: extração própria de Arenito Arcósio, circuito de britagem e dados da unidade na BR 496 (Km 4,5)
 - `/contato` (`contato.html`) — Canais oficiais e gerador estruturado de solicitação comercial para WhatsApp e E-mail
 - `css/styles.css` — Design System corporativo e responsivo (Desktop, Tablet e Mobile)
 - `js/main.js` — Drawer mobile acessível, filtro técnico por aplicação, animações sutis e gerador de cotação
