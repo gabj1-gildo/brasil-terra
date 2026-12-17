@@ -18,13 +18,13 @@ Redesign completo, corporativo, premium e responsivo do site institucional da **
 - `js/main.js` — Drawer mobile acessível, filtro técnico por aplicação, animações sutis e gerador de cotação
 - `assets/` — Logos (`logo.png` para fundo claro, `logo-dark.png` otimizada para fundo azul-marinho), `favicon.svg` e imagens de referência em `assets/images/`
 
-## Substituição Futura por Fotografias Próprias
+## Inventário de Imagens (`assets/images/`)
 
-Os visuais em `assets/images/` estão devidamente identificados como referências visuais ilustrativas. Quando as fotografias oficiais da operação e das pilhas forem capturadas, basta substituir os arquivos mantendo os mesmos nomes:
-
-- `assets/images/hero-infrastructure.jpg` (16:9)
-- `assets/images/brita-0.jpg` (4:3)
-- `assets/images/brita-1.jpg` (4:3)
-- `assets/images/po-de-pedra.jpg` (4:3)
-- `assets/images/bica-corrida.jpg` (4:3)
-- `assets/images/pedra-de-mao.jpg` (4:3)
+- **Fotografias originais (tom real do Arenito Arcósio da Brasil Terra)**:
+  - `assets/images/brita-0.jpg` (4:3) — Amostra original de Brita 0
+  - `assets/images/po-de-pedra.jpg` (4:3) — Amostra original de Pó de Pedra
+- **Visuais ilustrativos gerados/ajustados por IA (identificados na interface como `Ref. visual ilustrativa` até substituição por fotos próprias)**:
+  - `assets/images/brita-1.jpg` (4:3) — Ajustada para o tom do Arenito Arcósio
+  - `assets/images/bica-corrida.jpg` (4:3) — Ajustada para o tom do Arenito Arcósio
+  - `assets/images/pedra-de-mao.jpg` (4:3) — Ajustada para o tom do Arenito Arcósio
+  - `assets/images/hero-infrastructure.jpg` (16:9) — Imagem conceitual de obra de infraestrutura
