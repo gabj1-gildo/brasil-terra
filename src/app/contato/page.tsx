@@ -77,8 +77,27 @@ export default function ContatoPage() {
                 </div>
                 <div>
                   <small>Endereço da Pedreira / Britagem</small>
-                  <strong>{COMPANY.addressLine1}</strong>
-                  <p>{COMPANY.addressLine2} · Atendimento sob consulta.</p>
+                  <strong>
+                    <a
+                      href={COMPANY.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                    >
+                      {COMPANY.addressLine1} ↗
+                    </a>
+                  </strong>
+                  <p>
+                    {COMPANY.addressLine2} ·{' '}
+                    <a
+                      href={COMPANY.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: 'var(--navy-800)', fontWeight: 600 }}
+                    >
+                      Abrir rota no Google Maps
+                    </a>
+                  </p>
                 </div>
               </div>
             </div>

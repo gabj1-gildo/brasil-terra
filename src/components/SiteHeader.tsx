@@ -53,7 +53,14 @@ export function SiteHeader() {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              {COMPANY.addressShort}
+              <a
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Abrir localização no Google Maps"
+              >
+                {COMPANY.addressShort}
+              </a>
             </span>
           </div>
           <div className={s.topbarGroup}>
@@ -286,7 +293,14 @@ export function SiteHeader() {
             <div className={s.mobileContact}>
               <span>Atendimento Comercial Direto</span>
               <strong>{COMPANY.phoneDisplay}</strong>
-              <span>{COMPANY.addressShort}</span>
+              <a
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                {COMPANY.addressShort} ↗
+              </a>
             </div>
             <a
               className={`${s.btn} ${s.btnPrimary}`}

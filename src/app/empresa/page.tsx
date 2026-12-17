@@ -109,10 +109,18 @@ export default function EmpresaPage() {
               Nossa pedreira e planta de britagem estão situadas na Rodovia BR 496, Km 4,5 (Margem
               Esquerda), facilitando o escoamento rodoviário para Pirapora e região.
             </p>
-            <div style={{ marginTop: '1.75rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.75rem' }}>
               <Link className={`${s.btn} ${s.btnPrimary}`} href="/contato">
                 Falar com nossa equipe comercial →
               </Link>
+              <a
+                className={`${s.btn} ${s.btnOutline}`}
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir localização no Maps ↗
+              </a>
             </div>
           </div>
 
@@ -127,7 +135,16 @@ export default function EmpresaPage() {
             </div>
             <div className={s.datasheetRow}>
               <span>Endereço da Unidade</span>
-              <strong>{COMPANY.addressLine1}</strong>
+              <strong>
+                <a
+                  href={COMPANY.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                >
+                  {COMPANY.addressLine1} ↗
+                </a>
+              </strong>
             </div>
             <div className={s.datasheetRow}>
               <span>Município / UF / CEP</span>

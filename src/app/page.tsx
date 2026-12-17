@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MaterialCatalog } from '@/components/MaterialCatalog';
-import { buildWhatsAppUrl } from '@/data/materials';
+import { COMPANY, buildWhatsAppUrl } from '@/data/materials';
 import s from '@/styles/site.module.css';
 
 export default function HomePage() {
@@ -94,9 +94,15 @@ export default function HomePage() {
           <div className={s.metricCell}>
             <span className={s.metricCode}>04 / Logística Regional</span>
             <strong className={s.metricTitle}>Pirapora e Região</strong>
-            <span className={s.metricDesc}>
-              Acesso estratégico pela Rodovia BR 496 — Km 4,5 Margem Esquerda.
-            </span>
+            <a
+              className={s.metricDesc}
+              href={COMPANY.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+            >
+              Rodovia BR 496 — Km 4,5 Margem Esquerda ↗
+            </a>
           </div>
         </div>
       </section>

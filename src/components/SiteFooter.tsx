@@ -61,11 +61,16 @@ export function SiteFooter() {
               </div>
               <div>
                 <small>Unidade Operacional</small>
-                <span>
+                <a
+                  href={COMPANY.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Ver localização no Google Maps"
+                >
                   {COMPANY.addressLine1}
                   <br />
-                  {COMPANY.addressLine2}
-                </span>
+                  {COMPANY.addressLine2} · Ver no mapa ↗
+                </a>
               </div>
             </div>
           </div>
