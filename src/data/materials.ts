@@ -52,7 +52,6 @@ export const COMPANY = {
   addressLine1: 'Rodovia BR 496 - Km 4,5 Margem Esquerda',
   addressLine2: 'Pirapora - MG · CEP 39270-000',
   mapsUrl: 'https://maps.app.goo.gl/AWGJ1aWdAZ5XLfm39',
-  mapsUrl: 'https://maps.app.goo.gl/AWGJ1aWdAZ5XLfm39',
   rockType: 'Arenito Arcósio'
 } as const;
 
