@@ -1,4 +1,8 @@
 :root {
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
   --navy-950: #021324;
   --navy-900: #00203F;
   --navy-800: #00274C;

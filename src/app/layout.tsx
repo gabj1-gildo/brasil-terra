@@ -1,28 +1,9 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import s from '@/styles/site.module.css';
 import './globals.css';
-
-const fontDisplay = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-display'
-});
-
-const fontSans = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans'
-});
-
-const fontMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono'
-});
 
 export const metadata: Metadata = {
   title: {
@@ -38,10 +19,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}
-    >
+    <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        />
+      </head>
       <body>
         <a className={s.skipLink} href="#conteudo">
           Pular para o conteúdo principal
