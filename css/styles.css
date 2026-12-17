@@ -1122,7 +1122,7 @@ h1, h2, h3, h4 {
 
 .material-card__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   background: var(--navy-950);
   overflow: hidden;
 }
