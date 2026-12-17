@@ -1,0 +1,113 @@
+:root {
+  --navy-950: #021324;
+  --navy-900: #00203F;
+  --navy-800: #00274C;
+  --navy-700: #0A3A66;
+  --navy-600: #164E80;
+
+  --red-600: #D92020;
+  --red-500: #FF3131;
+  --red-400: #FF5252;
+  --red-soft: rgba(255, 49, 49, 0.1);
+
+  --slate-950: #0B141C;
+  --slate-900: #12202B;
+  --slate-700: #334655;
+  --slate-600: #4A5D6C;
+  --slate-500: #647786;
+  --slate-400: #8B9CA9;
+  --slate-300: #B9C5CE;
+  --slate-200: #DCE3E8;
+  --slate-150: #E7ECEF;
+  --slate-100: #F2F5F7;
+  --slate-50: #F8FAFB;
+  --white: #FFFFFF;
+
+  --whatsapp: #1FA855;
+  --whatsapp-dark: #188743;
+
+  --container-max: 1240px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 84px;
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-xs: 0 1px 2px rgba(2, 19, 36, 0.05);
+  --shadow-sm: 0 6px 18px rgba(2, 19, 36, 0.06);
+  --shadow-md: 0 16px 40px rgba(2, 19, 36, 0.09);
+  --shadow-lg: 0 28px 64px rgba(2, 19, 36, 0.14);
+  --shadow-red: 0 10px 26px rgba(255, 49, 49, 0.24);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--slate-900);
+  background-color: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--slate-950);
+  margin: 0;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-500);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-height: 72px;
+  }
+}
