@@ -5,7 +5,7 @@ export function getSiteUrl(): string {
   if (envUrl) return envUrl.replace(/\/+$/, '');
   const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelUrl) return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-  return 'https://brasil-terra.vercel.app';
+  return 'https://brasilterra.vercel.app';
 }
 
 export interface FaqEntry {

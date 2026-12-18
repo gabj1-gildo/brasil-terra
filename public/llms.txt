@@ -2,52 +2,27 @@
 
 > Extração própria de Arenito Arcósio, britagem em múltiplos estágios e fornecimento direto de agregados minerais em Pirapora/MG e Norte de Minas Gerais.
 
-## Identidade e Localização
-- **Empresa:** Brasil Terra Mineração
-- **Rocha / Origem:** Jazida própria de Arenito Arcósio
-- **Planta Industrial:** Britagem primária, britagem cônica, rebritagem e peneiramento vibratório classificatório
-- **Endereço:** Rodovia BR 496 - Km 4,5 Margem Esquerda, Pirapora - MG, CEP 39270-000, Brasil
-- **Google Maps:** https://maps.app.goo.gl/AWGJ1aWdAZ5XLfm39
-- **Área atendida:** Pirapora, Buritizeiro, Várzea da Palma, Lassance e região Norte de Minas Gerais
-- **Comercialização:** Venda em metros cúbicos (m³) com atendimento comercial direto (não e-commerce)
-- **WhatsApp / Telefone Comercial:** +55 (38) 99738-1090
-- **E-mail Comercial:** brasilterramg16@yahoo.com
+A Brasil Terra Mineração atua na lavra própria e no beneficiamento industrial de Arenito Arcósio (britagem primária, britagem cônica, rebritagem e peneiramento vibratório classificatório), localizada na Rodovia BR 496 - Km 4,5 Margem Esquerda, Pirapora - MG, CEP 39270-000. Comercialização em metros cúbicos (m³) com atendimento comercial direto via WhatsApp +55 (38) 99738-1090 e e-mail brasilterramg16@yahoo.com.
 
-## Linha Principal de Agregados Minerais (Ordem Granulométrica)
+## Páginas Principais
 
-1. **Pó de Pedra (`BT-01`)** — `/materiais/po-de-pedra`
-   - Categoria: Agregado miúdo britado
-   - Equivalente de Areia: **91,2%** (Laudo Qualytec Engenharia · Abril/2024)
-   - Fator operacional de conversão: **1,50 t/m³**
-   - Aplicações: Assentamento de pavers, calçadas, blocos e artefatos pré-moldados de cimento, bases e misturas asfálticas.
+- [Início](https://brasilterra.vercel.app/): Apresentação institucional, parâmetros da operação na BR 496 Km 4,5, fluxo industrial de britagem e catálogo filtrável.
+- [Catálogo de Materiais](https://brasilterra.vercel.app/materiais): Linha principal de 5 agregados minerais, filtro por aplicação, calculadora integrada, matriz comparativa e FAQ técnico.
+- [Calculadora m³ ↔ Toneladas](https://brasilterra.vercel.app/calculadora): Conversor online bidirecional utilizando os fatores operacionais fixos de massa unitária solta da Brasil Terra.
+- [Qualidade e Laudos Técnicos](https://brasilterra.vercel.app/qualidade): Matriz consolidada de ensaios laboratoriais Qualytec Engenharia (abril/2024) e Solocap sob referências ABNT, DNIT e DNER.
+- [A Brasil Terra](https://brasilterra.vercel.app/empresa): Estrutura operacional, jazida própria de Arenito Arcósio, circuito industrial de 5 estágios e dados da unidade.
+- [Contato e Cotação Multi-Materiais](https://brasilterra.vercel.app/contato): Canais comerciais oficiais e formulário de orçamento com múltiplos materiais e conversão m³ ↔ toneladas vinculada.
 
-2. **Brita 0 (`BT-02`)** — `/materiais/brita-0`
-   - Categoria: Agregado graúdo fino
-   - Dimensão Máxima Característica (DMC): **12,5 mm** | Módulo de Finura: **6,1** | Índice de Forma: **0,83** | Abrasão Los Angeles: **38,4%** (Laudo Qualytec Engenharia · Abril/2024)
-   - Fator operacional de conversão: **1,44 t/m³**
-   - Aplicações: Concretos convencionais e finos, contrapisos, blocos, pré-moldados, misturas asfálticas e acabamentos estruturais.
+## Catálogo Técnico de Agregados (Ordem Granulométrica)
 
-3. **Brita 1 (`BT-03`)** — `/materiais/brita-1`
-   - Categoria: Agregado graúdo mineral
-   - Dimensão Máxima Característica (DMC): **19,5 mm** | Módulo de Finura: **7,0** | Índice de Forma: **0,78** | Abrasão Los Angeles: **36,6%** (Laudo Qualytec Engenharia · Abril/2024)
-   - Fator operacional de conversão: **1,43 t/m³**
-   - Aplicações: Concreto estrutural, concreteiras, fundações, elementos construtivos, pavimentação e drenagem.
+- [Pó de Pedra — BT-01](https://brasilterra.vercel.app/materiais/po-de-pedra): Agregado miúdo britado, Equivalente de Areia 91,2% (Qualytec abr/2024), fator operacional 1,50 t/m³. Uso em pavers, blocos, pré-moldados, bases e misturas asfálticas.
+- [Brita 0 — BT-02](https://brasilterra.vercel.app/materiais/brita-0): Agregado graúdo fino, DMC 12,5 mm, Módulo de Finura 6,1, Índice de Forma 0,83, Abrasão Los Angeles 38,4% (Qualytec abr/2024), fator operacional 1,44 t/m³. Uso em concretos finos, contrapisos, blocos e pré-moldados.
+- [Brita 1 — BT-03](https://brasilterra.vercel.app/materiais/brita-1): Agregado graúdo mineral, DMC 19,5 mm, Módulo de Finura 7,0, Índice de Forma 0,78, Abrasão Los Angeles 36,6% (Qualytec abr/2024), fator operacional 1,43 t/m³. Uso em concreto estrutural, concreteiras, fundações e obras civis.
+- [Bica Corrida — BT-04](https://brasilterra.vercel.app/materiais/bica-corrida): Agregado graduado misto (britas graduadas e finos de britagem), fator operacional 1,60 t/m³. Uso em bases, sub-bases, pátios logísticos, acessos pesados e pavimentação.
+- [Pedra de Mão — BT-05](https://brasilterra.vercel.app/materiais/pedra-de-mao): Fragmento de rocha graúdo, Massa Específica Aparente 2,680 g/cm³, Absorção de Água 0,67%, Perda ao Choque 4,2% (Solocap). Uso em gabiões, contenções, enrocamentos, fundações ciclópicas e drenagem pesada.
 
-4. **Bica Corrida (`BT-04`)** — `/materiais/bica-corrida`
-   - Categoria: Agregado graduado misto (britas graduadas e finos de britagem)
-   - Fator operacional de conversão: **1,60 t/m³**
-   - Aplicações: Bases e sub-bases de pavimentação, pátios logísticos, acessos pesados, estradas e terraplenagem.
+## Localização e Canais Oficiais
 
-5. **Pedra de Mão (`BT-05`)** — `/materiais/pedra-de-mao`
-   - Categoria: Fragmento de rocha graúdo
-   - Massa Específica Aparente: **2,680 g/cm³** | Absorção de Água: **0,67%** | Resistência ao Choque: **4,2% de perda** (Laudo Solocap · Pedreira Brasil Terra)
-   - Fator de conversão: Sob consulta comercial
-   - Aplicações: Contenções, muros de arrimo, gabiões, enrocamentos, fundações ciclópicas e drenagem pesada.
-
-## Ferramentas e Páginas Principais
-- `/` — Apresentação institucional, parâmetros da operação e catálogo filtrável
-- `/materiais` — Catálogo técnico completo, filtro por aplicação, calculadora e tabela comparativa
-- `/calculadora` — Calculadora online bidirecional de m³ para toneladas (e vice-versa) com os fatores operacionais fixos da Brasil Terra
-- `/qualidade` — Matriz consolidada de ensaios laboratoriais (Qualytec Engenharia e Solocap; referências ABNT, DNIT e DNER)
-- `/empresa` — Estrutura operacional de extração e beneficiamento de Arenito Arcósio na BR 496 Km 4,5
-- `/contato` — Canais oficiais e formulário de cotação multi-materiais com conversão m³ ↔ ton vinculada
+- [Localização no Google Maps](https://maps.app.goo.gl/AWGJ1aWdAZ5XLfm39): Rodovia BR 496 - Km 4,5 Margem Esquerda, Pirapora - MG, CEP 39270-000.
+- [WhatsApp Comercial](https://wa.me/5538997381090): Atendimento comercial direto pelo número (38) 99738-1090.
+- [Sitemap XML](https://brasilterra.vercel.app/sitemap.xml): Índice completo de URLs para rastreadores.
