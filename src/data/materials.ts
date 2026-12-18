@@ -57,7 +57,7 @@ export const COMPANY = {
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    'Olá, vim pelo site da Brasil Terra Mineração e gostaria de atendimento comercial.';
+    'Olá! Vim pelo site da Brasil Terra e gostaria de falar com o setor comercial.';
   return `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
     message || defaultMsg
   )}`;
@@ -147,7 +147,7 @@ export const MATERIALS: MaterialItem[] = [
     },
     otherShortSpec: 'EA 91,2% · Assentamento e bases',
     whatsappConsultText:
-      'Olá, vim pelo site da Brasil Terra Mineração e gostaria de consultar disponibilidade e condições do Pó de Pedra.'
+      'Olá! Vim pelo site da Brasil Terra e gostaria de consultar disponibilidade e cotação de:\n\n\u00A0\u00A0❖ *Material:* Pó de Pedra (BT-01)'
   },
   {
     slug: 'brita-0',
@@ -213,7 +213,7 @@ export const MATERIALS: MaterialItem[] = [
     },
     otherShortSpec: 'DMC 12,5 mm · Concretos finos e blocos',
     whatsappConsultText:
-      'Olá, vim pelo site da Brasil Terra Mineração e gostaria de consultar disponibilidade e condições da Brita 0.'
+      'Olá! Vim pelo site da Brasil Terra e gostaria de consultar disponibilidade e cotação de:\n\n\u00A0\u00A0❖ *Material:* Brita 0 (BT-02)'
   },
   {
     slug: 'brita-1',
@@ -279,7 +279,7 @@ export const MATERIALS: MaterialItem[] = [
     },
     otherShortSpec: 'DMC 19,5 mm · Concreto estrutural',
     whatsappConsultText:
-      'Olá, vim pelo site da Brasil Terra Mineração e gostaria de consultar disponibilidade e condições da Brita 1.'
+      'Olá! Vim pelo site da Brasil Terra e gostaria de consultar disponibilidade e cotação de:\n\n\u00A0\u00A0❖ *Material:* Brita 1 (BT-03)'
   },
   {
     slug: 'bica-corrida',
@@ -344,7 +344,7 @@ export const MATERIALS: MaterialItem[] = [
     },
     otherShortSpec: 'Graduado · Pavimentação',
     whatsappConsultText:
-      'Olá, vim pelo site da Brasil Terra Mineração e gostaria de consultar disponibilidade e condições da Bica Corrida.'
+      'Olá! Vim pelo site da Brasil Terra e gostaria de consultar disponibilidade e cotação de:\n\n\u00A0\u00A0❖ *Material:* Bica Corrida (BT-04)'
   },
   {
     slug: 'pedra-de-mao',
@@ -408,7 +408,7 @@ export const MATERIALS: MaterialItem[] = [
     },
     otherShortSpec: '2,680 g/cm³ · Contenções e gabiões',
     whatsappConsultText:
-      'Olá, vim pelo site da Brasil Terra Mineração e gostaria de consultar disponibilidade e volumes da Pedra de Mão.'
+      'Olá! Vim pelo site da Brasil Terra e gostaria de consultar disponibilidade e cotação de:\n\n\u00A0\u00A0❖ *Material:* Pedra de Mão (BT-05)'
   }
 ];
 

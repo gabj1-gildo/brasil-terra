@@ -153,16 +153,22 @@ export function QuoteForm() {
     return Number.isFinite(v) && v > 0 ? acc + v : acc;
   }, 0);
 
-  const buildMessage = () => {
+  const buildMessage = (formatted: boolean) => {
+    const b = (text: string) => (formatted ? `*${text}*` : text);
+    const pad1 = formatted ? '\u00A0\u00A0' : '  ';
+    const pad2 = formatted ? '\u00A0\u00A0\u00A0\u00A0' : '    ';
+
     const lines = [
-      'Olá! Vim pelo site da Brasil Terra Mineração (Formulário de Cotação) e gostaria de solicitar cotação para os materiais abaixo:',
+      'Olá! Vim pelo site da Brasil Terra e gostaria de solicitar cotação para os materiais abaixo:',
       ''
     ];
     if (nome.trim()) {
-      lines.push(`• Solicitante: ${nome.trim()}${empresa.trim() ? ` (${empresa.trim()})` : ''}`);
+      lines.push(
+        b(`Solicitante: ${nome.trim()}${empresa.trim() ? ` (${empresa.trim()})` : ''}`)
+      );
     }
-    lines.push('• Materiais solicitados:');
-    rows.forEach((row, i) => {
+    lines.push(`${pad1}❖ ${b('Materiais solicitados:')}`);
+    rows.forEach((row) => {
       const opt = QUOTE_OPTIONS.find((o) => o.key === row.materialKey);
       const m3 = parsePtNumber(row.m3);
       const ton = parsePtNumber(row.ton);
@@ -173,16 +179,16 @@ export function QuoteForm() {
           qty += ` (≈ ${formatPtNumber(ton)} t)`;
         }
       }
-      lines.push(`  ${i + 1}. ${opt?.name || row.materialKey} — ${qty}`);
+      lines.push(`${pad2}➢ ${opt?.name || row.materialKey} — ${qty}`);
     });
     if (rows.length > 1 && totalM3 > 0) {
-      let tot = `• Total consolidado: ${formatPtNumber(totalM3)} m³`;
+      let tot = `${pad1}❖ ${b('Total consolidado:')} ${formatPtNumber(totalM3)} m³`;
       if (totalTon > 0) tot += ` (≈ ${formatPtNumber(totalTon)} t)`;
       lines.push(tot);
     }
-    if (logistica) lines.push(`• Modalidade: ${logistica}`);
-    if (cidade.trim()) lines.push(`• Local da obra / Cidade: ${cidade.trim()}`);
-    if (detalhes.trim()) lines.push(`• Observações: ${detalhes.trim()}`);
+    if (logistica) lines.push(`${pad1}❖ ${b('Modalidade:')} ${logistica}`);
+    if (cidade.trim()) lines.push(`${pad1}❖ ${b('Local da obra / Cidade:')} ${cidade.trim()}`);
+    if (detalhes.trim()) lines.push(`${pad1}❖ ${b('Observações:')} ${detalhes.trim()}`);
     return lines.join('\n');
   };
 
@@ -198,7 +204,7 @@ export function QuoteForm() {
       return;
     }
     setNomeError(false);
-    const url = buildWhatsAppUrl(buildMessage());
+    const url = buildWhatsAppUrl(buildMessage(true));
     const popup = window.open(url, '_blank');
     if (popup) {
       popup.opener = null;
@@ -211,7 +217,7 @@ export function QuoteForm() {
     const subject = 'Solicitação de Cotação — Brasil Terra Mineração';
     window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(buildMessage())}`;
+    )}&body=${encodeURIComponent(buildMessage(false))}`;
   };
 
   return (
