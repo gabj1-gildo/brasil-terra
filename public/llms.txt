@@ -16,9 +16,9 @@ A Brasil Terra Mineração atua na lavra própria e no beneficiamento industrial
 ## Catálogo Técnico de Agregados (Ordem Granulométrica)
 
 - [Pó de Pedra — BT-01](https://brasilterra.vercel.app/materiais/po-de-pedra): Agregado miúdo britado, Equivalente de Areia 91,2% (Qualytec abr/2024), fator operacional 1,50 t/m³. Uso em pavers, blocos, pré-moldados, bases e misturas asfálticas.
-- [Brita 0 — BT-02](https://brasilterra.vercel.app/materiais/brita-0): Agregado graúdo fino, DMC 12,5 mm, Módulo de Finura 6,1, Índice de Forma 0,83, Abrasão Los Angeles 38,4% (Qualytec abr/2024), fator operacional 1,44 t/m³. Uso em concretos finos, contrapisos, blocos e pré-moldados.
-- [Brita 1 — BT-03](https://brasilterra.vercel.app/materiais/brita-1): Agregado graúdo mineral, DMC 19,5 mm, Módulo de Finura 7,0, Índice de Forma 0,78, Abrasão Los Angeles 36,6% (Qualytec abr/2024), fator operacional 1,43 t/m³. Uso em concreto estrutural, concreteiras, fundações e obras civis.
-- [Bica Corrida — BT-04](https://brasilterra.vercel.app/materiais/bica-corrida): Agregado graduado misto (britas graduadas e finos de britagem), fator operacional 1,60 t/m³. Uso em bases, sub-bases, pátios logísticos, acessos pesados e pavimentação.
+- [Brita 0 — BT-02](https://brasilterra.vercel.app/materiais/brita-0): Agregado graúdo fino (também buscado como pedrisco / Brita 0 em Pirapora), DMC 12,5 mm, Módulo de Finura 6,1, Índice de Forma 0,83, Abrasão Los Angeles 38,4% (Qualytec abr/2024), fator operacional 1,44 t/m³. Uso em concretos finos, contrapisos, blocos e pré-moldados.
+- [Brita 1 — BT-03](https://brasilterra.vercel.app/materiais/brita-1): Agregado graúdo mineral (pedra britada / Brita 1 em Pirapora), DMC 19,5 mm, Módulo de Finura 7,0, Índice de Forma 0,78, Abrasão Los Angeles 36,6% (Qualytec abr/2024), fator operacional 1,43 t/m³. Uso em concreto estrutural, concreteiras, fundações e obras civis.
+- [Bica Corrida — BT-04](https://brasilterra.vercel.app/materiais/bica-corrida): Agregado graduado misto (britas graduadas e finos de britagem; frequentemente buscado como cascalho para obras, pátios e estradas em Pirapora), fator operacional 1,60 t/m³. Uso em bases, sub-bases, pátios logísticos, acessos pesados e pavimentação.
 - [Pedra de Mão — BT-05](https://brasilterra.vercel.app/materiais/pedra-de-mao): Fragmento de rocha graúdo, Massa Específica Aparente 2,680 g/cm³, Absorção de Água 0,67%, Perda ao Choque 4,2% (Solocap). Uso em gabiões, contenções, enrocamentos, fundações ciclópicas e drenagem pesada.
 
 ## Localização e Canais Oficiais

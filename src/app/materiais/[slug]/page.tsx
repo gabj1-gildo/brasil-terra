@@ -19,15 +19,34 @@ export async function generateMetadata({
   const { slug } = await params;
   const mat = getMaterialBySlug(slug);
   if (!mat) return { title: 'Material não encontrado' };
+  const extraKeywordsBySlug: Record<string, string[]> = {
+    'po-de-pedra': ['pó de pedra', 'pó de pedra Pirapora', 'areia industrial Pirapora'],
+    'brita-0': ['brita 0', 'brita 0 Pirapora', 'pedrisco', 'pedrisco Pirapora', 'brita Pirapora'],
+    'brita-1': ['brita 1', 'brita 1 Pirapora', 'brita Pirapora', 'pedra britada Pirapora'],
+    'bica-corrida': [
+      'bica corrida',
+      'bica corrida Pirapora',
+      'cascalho',
+      'cascalho Pirapora',
+      'cascalho para estrada Pirapora',
+      'cascalho para obra'
+    ],
+    'pedra-de-mao': ['pedra de mão', 'pedra de mão Pirapora', 'rachão Pirapora', 'pedra para gabião']
+  };
+
   return {
     title: `${mat.name} em Pirapora/MG — Especificações Técnicas e Cotação em m³`,
     description: `${mat.name} (${mat.category}) de Arenito Arcósio da Brasil Terra Mineração em Pirapora/MG. ${mat.heroLead}`,
     keywords: [
+      mat.name,
       `${mat.name} Pirapora`,
       `${mat.name} Norte de Minas`,
       `${mat.name} preço m3`,
       `${mat.name} ficha técnica`,
-      'Brasil Terra Mineração'
+      'brita Pirapora',
+      'cascalho Pirapora',
+      'Brasil Terra Mineração',
+      ...(extraKeywordsBySlug[mat.slug] ?? [])
     ],
     alternates: { canonical: `/materiais/${mat.slug}` },
     openGraph: {

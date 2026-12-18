@@ -10,10 +10,18 @@ import { CATALOG_FAQS, buildItemListSchema } from '@/data/seo';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'Catálogo de Materiais: Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão',
+  title: 'Brita 0, Brita 1, Pó de Pedra, Bica Corrida e Cascalho em Pirapora/MG',
   description:
-    'Catálogo técnico de agregados minerais em Pirapora/MG: Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão comercializados em m³ com laudos Qualytec e Solocap.',
+    'Catálogo técnico de brita, cascalho e agregados minerais em Pirapora/MG: Pó de Pedra, Brita 0 (pedrisco), Brita 1, Bica Corrida e Pedra de Mão em m³ com laudos Qualytec e Solocap.',
   keywords: [
+    'brita Pirapora',
+    'brita 0',
+    'brita 0 Pirapora',
+    'brita 1 Pirapora',
+    'cascalho',
+    'cascalho Pirapora',
+    'pedra britada Pirapora',
+    'pedrisco Pirapora',
     'catálogo de brita Pirapora',
     'comprar pó de pedra MG',
     'brita 0 e brita 1 preço m3',

@@ -30,6 +30,11 @@ export const CATALOG_FAQS: FaqEntry[] = [
       'Sim. Os agregados contam com ensaios laboratoriais realizados pela Qualytec Engenharia (abril/2024) e Solocap, seguindo metodologias de referência ABNT, DNIT e DNER — incluindo Equivalente de Areia de 91,2% no Pó de Pedra, Abrasão Los Angeles de 38,4% na Brita 0 e 36,6% na Brita 1, e Massa Específica Aparente de 2,680 g/cm³ com 0,67% de absorção na Pedra de Mão.'
   },
   {
+    question: 'Vocês fornecem cascalho, pedra britada e brita em Pirapora e região?',
+    answer:
+      'Sim. Para quem busca cascalho, pedra britada, pedrisco ou brita em Pirapora/MG, fornecemos a linha completa direto da pedreira: Bica Corrida (muito utilizada em bases, pátios, acessos e cascalhamento de estradas), Brita 0 (pedrisco), Brita 1, Pó de Pedra e Pedra de Mão, com atendimento para Pirapora, Buritizeiro, Várzea da Palma, Lassance e Norte de Minas.'
+  },
+  {
     question: 'Como funciona a comercialização e o orçamento de materiais?',
     answer:
       'Todos os agregados da linha principal são comercializados em metros cúbicos (m³), sob consulta comercial. É possível montar um orçamento único com vários materiais pelo formulário online em /contato ou consultar disponibilidade e volumes diretamente pelo WhatsApp (38) 99738-1090.'
@@ -65,7 +70,7 @@ export function buildLocalBusinessSchema() {
     logo: `${siteUrl}/assets/logo.png`,
     image: `${siteUrl}/assets/images/hero-infrastructure.jpg`,
     description:
-      'Extração própria de Arenito Arcósio, britagem em múltiplos estágios e fornecimento de agregados minerais (Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão) em Pirapora/MG e Norte de Minas Gerais.',
+      'Extração própria de Arenito Arcósio, britagem em múltiplos estágios e fornecimento de brita, cascalho e agregados minerais (Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão) em Pirapora/MG e Norte de Minas Gerais.',
     telephone: '+55-38-99738-1090',
     email: COMPANY.email,
     hasMap: COMPANY.mapsUrl,
@@ -94,10 +99,17 @@ export function buildLocalBusinessSchema() {
     knowsAbout: [
       'Agregados minerais',
       'Arenito Arcósio',
+      'Brita em Pirapora',
       'Pó de Pedra',
       'Brita 0',
+      'Brita 0 Pirapora',
+      'Pedrisco',
       'Brita 1',
+      'Brita 1 Pirapora',
       'Bica Corrida',
+      'Cascalho',
+      'Cascalho Pirapora',
+      'Pedra britada',
       'Pedra de Mão',
       'Britagem e classificação granulométrica'
     ]
