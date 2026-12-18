@@ -189,6 +189,7 @@ export function QuoteForm() {
     if (logistica) lines.push(`${pad1}❖ ${b('Modalidade:')} ${logistica}`);
     if (cidade.trim()) lines.push(`${pad1}❖ ${b('Local da obra / Cidade:')} ${cidade.trim()}`);
     if (detalhes.trim()) lines.push(`${pad1}❖ ${b('Observações:')} ${detalhes.trim()}`);
+    lines.push('', 'Aguardo o retorno com os valores e as condições comerciais. Obrigado!');
     return lines.join('\n');
   };
 
