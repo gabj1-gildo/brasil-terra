@@ -46,6 +46,7 @@ interface QuoteRow {
 export function QuoteForm() {
   const searchParams = useSearchParams();
   const [nome, setNome] = useState('');
+  const [nomeError, setNomeError] = useState(false);
   const [empresa, setEmpresa] = useState('');
   const [logistica, setLogistica] = useState('Consultar retirada e entrega');
   const [cidade, setCidade] = useState('');
@@ -187,7 +188,23 @@ export function QuoteForm() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    window.open(buildWhatsAppUrl(buildMessage()), '_blank', 'noopener,noreferrer');
+    if (!nome.trim()) {
+      setNomeError(true);
+      const input = document.getElementById('q-nome');
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input.focus();
+      }
+      return;
+    }
+    setNomeError(false);
+    const url = buildWhatsAppUrl(buildMessage());
+    const popup = window.open(url, '_blank');
+    if (popup) {
+      popup.opener = null;
+    } else {
+      window.location.href = url;
+    }
   };
 
   const handleEmail = () => {
@@ -198,7 +215,7 @@ export function QuoteForm() {
   };
 
   return (
-    <form className={s.formGrid} onSubmit={handleSubmit}>
+    <form className={s.formGrid} onSubmit={handleSubmit} noValidate>
       <div className={s.formField}>
         <label htmlFor="q-nome">Seu nome *</label>
         <input
@@ -206,9 +223,19 @@ export function QuoteForm() {
           type="text"
           placeholder="Ex.: Eng. Carlos Silva"
           required
+          aria-invalid={nomeError}
+          style={nomeError ? { borderColor: 'var(--red-500)' } : undefined}
           value={nome}
-          onChange={(e) => setNome(e.target.value)}
+          onChange={(e) => {
+            setNome(e.target.value);
+            if (nomeError && e.target.value.trim()) setNomeError(false);
+          }}
         />
+        {nomeError && (
+          <span style={{ color: 'var(--red-600)', fontSize: '0.8rem', fontWeight: 600 }}>
+            Informe seu nome para solicitar a cotação.
+          </span>
+        )}
       </div>
 
       <div className={s.formField}>
@@ -359,7 +386,7 @@ export function QuoteForm() {
 
       <div className={s.formActions}>
         <button className={`${s.btn} ${s.btnPrimary}`} type="submit">
-          Enviar cotação via WhatsApp →
+          Solicitar cotação →
         </button>
         <button className={`${s.btn} ${s.btnOutline}`} type="button" onClick={handleEmail}>
           Enviar por E-mail
