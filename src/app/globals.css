@@ -49,10 +49,10 @@
   --navy-700: #0A3A66;
   --navy-600: #164E80;
 
-  --red-600: #A61717;
-  --red-500: #C81E1E;
-  --red-400: #E03131;
-  --red-soft: rgba(200, 30, 30, 0.1);
+  --red-600: #D92020;
+  --red-500: #FF3131;
+  --red-400: #FF5252;
+  --red-soft: rgba(255, 49, 49, 0.1);
 
   --slate-950: #0B141C;
   --slate-900: #12202B;
@@ -67,8 +67,8 @@
   --slate-50: #F8FAFB;
   --white: #FFFFFF;
 
-  --whatsapp: #157A3D;
-  --whatsapp-dark: #116332;
+  --whatsapp: #1FA855;
+  --whatsapp-dark: #188743;
 
   --container-max: 1240px;
   --container-pad: clamp(1.25rem, 4vw, 3rem);
