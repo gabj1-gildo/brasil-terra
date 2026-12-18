@@ -1,20 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
 import { MaterialCatalog } from '@/components/MaterialCatalog';
 import { UnitConverter } from '@/components/UnitConverter';
 import { MATERIALS, buildWhatsAppUrl } from '@/data/materials';
+import { CATALOG_FAQS, buildItemListSchema } from '@/data/seo';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'Catálogo de Materiais & Agregados',
+  title: 'Catálogo de Materiais: Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão',
   description:
-    'Catálogo técnico de agregados minerais da Brasil Terra Mineração: Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão comercializados em m³.'
+    'Catálogo técnico de agregados minerais em Pirapora/MG: Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão comercializados em m³ com laudos Qualytec e Solocap.',
+  keywords: [
+    'catálogo de brita Pirapora',
+    'comprar pó de pedra MG',
+    'brita 0 e brita 1 preço m3',
+    'bica corrida pavimentação Pirapora',
+    'pedra de mão gabião'
+  ],
+  alternates: { canonical: '/materiais' }
 };
 
 export default function MateriaisPage() {
   return (
     <>
+      <JsonLd data={buildItemListSchema()} />
       <section className={s.pageHero}>
         <div className={`${s.container} ${s.pageHeroInner}`}>
           <h1 className={s.hDisplay}>Catálogo técnico de agregados minerais.</h1>
@@ -110,6 +122,13 @@ export default function MateriaisPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        eyebrow="Dúvidas Frequentes"
+        title="Perguntas técnicas e comerciais sobre nossos agregados."
+        aside="Respostas diretas sobre especificações, ensaios laboratoriais e fornecimento em Pirapora e Norte de Minas."
+        faqs={CATALOG_FAQS}
+      />
 
       <section className={s.ctaBanner}>
         <div className={`${s.container} ${s.ctaInner}`}>

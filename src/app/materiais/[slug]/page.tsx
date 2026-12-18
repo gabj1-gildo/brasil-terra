@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { JsonLd } from '@/components/JsonLd';
 import { MATERIALS, buildWhatsAppUrl, getMaterialBySlug } from '@/data/materials';
+import { buildProductSchema } from '@/data/seo';
 import s from '@/styles/site.module.css';
 
 export function generateStaticParams() {
@@ -17,8 +19,21 @@ export async function generateMetadata({
   const mat = getMaterialBySlug(slug);
   if (!mat) return { title: 'Material não encontrado' };
   return {
-    title: `${mat.name} — Especificações e Aplicações`,
-    description: mat.heroLead
+    title: `${mat.name} em Pirapora/MG — Especificações Técnicas e Cotação em m³`,
+    description: `${mat.name} (${mat.category}) de Arenito Arcósio da Brasil Terra Mineração em Pirapora/MG. ${mat.heroLead}`,
+    keywords: [
+      `${mat.name} Pirapora`,
+      `${mat.name} Norte de Minas`,
+      `${mat.name} preço m3`,
+      `${mat.name} ficha técnica`,
+      'Brasil Terra Mineração'
+    ],
+    alternates: { canonical: `/materiais/${mat.slug}` },
+    openGraph: {
+      title: `${mat.name} | Brasil Terra Mineração`,
+      description: mat.heroLead,
+      images: [{ url: mat.image, width: 1200, height: 900, alt: mat.imageAlt }]
+    }
   };
 }
 
@@ -35,6 +50,7 @@ export default async function MaterialDetailPage({
 
   return (
     <>
+      <JsonLd data={buildProductSchema(mat)} />
       <section className={s.pageHero}>
         <div className={`${s.container} ${s.pageHeroInner}`}>
           <h1 className={s.hDisplay}>{mat.name}</h1>

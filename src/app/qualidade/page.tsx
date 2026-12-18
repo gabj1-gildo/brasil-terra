@@ -4,9 +4,16 @@ import { MATERIALS, buildWhatsAppUrl } from '@/data/materials';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'Qualidade & Laudos Técnicos',
+  title: 'Qualidade & Laudos Técnicos (ABNT, DNIT e DNER)',
   description:
-    'Parâmetros laboratoriais documentados dos agregados da Brasil Terra Mineração: ensaios Qualytec Engenharia e Solocap, referências ABNT, DNIT e DNER.'
+    'Laudos laboratoriais Qualytec Engenharia e Solocap dos agregados de Arenito Arcósio da Brasil Terra Mineração: Equivalente de Areia 91,2%, Abrasão Los Angeles e Índice de Forma.',
+  keywords: [
+    'laudo técnico brita Pirapora',
+    'abrasão Los Angeles brita 1',
+    'equivalente de areia pó de pedra',
+    'ensaio agregados ABNT DNIT'
+  ],
+  alternates: { canonical: '/qualidade' }
 };
 
 export default function QualidadePage() {

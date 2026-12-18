@@ -1,19 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
 import { UnitConverter } from '@/components/UnitConverter';
 import { MATERIALS, formatPtNumber } from '@/data/materials';
+import { CALCULATOR_FAQS, buildCalculatorSchema } from '@/data/seo';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'Calculadora m³ ↔ Toneladas',
+  title: 'Calculadora m³ para Toneladas de Brita, Pó de Pedra e Bica Corrida',
   description:
-    'Converta metros cúbicos (m³) em toneladas e vice-versa para Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão com os fatores operacionais fixos da Brasil Terra Mineração.'
+    'Calcule quanto pesa 1 m³ de Pó de Pedra (1,50 t), Brita 0 (1,44 t), Brita 1 (1,43 t) e Bica Corrida (1,60 t). Conversor gratuito m³ ↔ toneladas da Brasil Terra Mineração.',
+  keywords: [
+    'calculadora m3 para toneladas brita',
+    'quanto pesa 1 m3 de brita 1',
+    'quanto pesa 1 m3 de brita 0',
+    'quanto pesa 1 m3 de pó de pedra',
+    'quanto pesa 1 m3 de bica corrida',
+    'converter toneladas em m3 agregado'
+  ],
+  alternates: { canonical: '/calculadora' }
 };
 
 export default function CalculadoraPage() {
   return (
     <>
+      <JsonLd data={buildCalculatorSchema()} />
       <section className={s.pageHero}>
         <div className={`${s.container} ${s.pageHeroInner}`}>
           <h1 className={s.hDisplay}>Calculadora de conversão m³ ↔ Toneladas.</h1>
@@ -87,6 +100,13 @@ export default function CalculadoraPage() {
           </div>
         </div>
       </section>
+      <FaqSection
+        eyebrow="Dúvidas sobre Conversão"
+        title="Como funciona o cálculo de m³ para toneladas."
+        aside="Referências práticas de massa unitária solta aplicadas à programação de obras e logística."
+        faqs={CALCULATOR_FAQS}
+        mist
+      />
     </>
   );
 }

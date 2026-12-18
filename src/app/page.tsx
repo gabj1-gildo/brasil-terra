@@ -1,11 +1,14 @@
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { MaterialCatalog } from '@/components/MaterialCatalog';
 import { COMPANY, buildWhatsAppUrl } from '@/data/materials';
+import { buildItemListSchema } from '@/data/seo';
 import s from '@/styles/site.module.css';
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={buildItemListSchema()} />
       <section className={s.hero}>
         <div className={s.heroMedia} aria-hidden="true">
           <img src="/assets/images/hero-infrastructure.jpg" alt="" />

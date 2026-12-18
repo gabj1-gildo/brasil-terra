@@ -4,9 +4,16 @@ import { COMPANY } from '@/data/materials';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'A Brasil Terra',
+  title: 'A Brasil Terra | Pedreira de Arenito Arcósio na BR 496 em Pirapora/MG',
   description:
-    'Conheça a Brasil Terra Mineração: extração própria de Arenito Arcósio, planta com britagem primária, cônica, rebritagem e peneiramento classificatório em Pirapora/MG.'
+    'Conheça a Brasil Terra Mineração na Rodovia BR 496, Km 4,5 em Pirapora/MG: extração própria de Arenito Arcósio, britagem primária, cônica, rebritagem e peneiramento classificatório.',
+  keywords: [
+    'Brasil Terra Mineração Pirapora',
+    'pedreira BR 496 Pirapora',
+    'britagem Arenito Arcósio MG',
+    'fornecedor agregados Norte de Minas'
+  ],
+  alternates: { canonical: '/empresa' }
 };
 
 export default function EmpresaPage() {

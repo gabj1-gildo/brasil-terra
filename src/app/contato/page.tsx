@@ -6,9 +6,16 @@ import { COMPANY, buildWhatsAppUrl } from '@/data/materials';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
-  title: 'Contato & Cotação Comercial',
+  title: 'Contato & Orçamento de Brita e Agregados em Pirapora/MG',
   description:
-    'Solicite disponibilidade e orçamento multi-materiais em m³ e toneladas com a Brasil Terra Mineração. WhatsApp (38) 99738-1090 · BR 496 Km 4,5, Pirapora/MG.'
+    'Solicite orçamento multi-materiais em m³ e toneladas com a Brasil Terra Mineração. WhatsApp comercial (38) 99738-1090 · Rodovia BR 496 Km 4,5, Pirapora/MG.',
+  keywords: [
+    'orçamento brita Pirapora',
+    'telefone Brasil Terra Mineração',
+    'WhatsApp pedreira Pirapora MG',
+    'cotação pó de pedra e bica corrida'
+  ],
+  alternates: { canonical: '/contato' }
 };
 
 export default function ContatoPage() {
