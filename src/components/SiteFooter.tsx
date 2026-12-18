@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { COMPANY, MATERIALS, buildWhatsAppUrl } from '@/data/materials';
 import s from '@/styles/site.module.css';
@@ -9,12 +10,13 @@ export function SiteFooter() {
         <div className={s.footerGrid}>
           <div>
             <Link href="/" aria-label={COMPANY.name}>
-              <img
+              <Image
                 className={s.footerLogo}
                 src="/assets/logo-dark.png"
                 alt={COMPANY.name}
                 width={186}
                 height={24}
+                sizes="186px"
               />
             </Link>
             <p className={s.footerAbout}>
@@ -51,7 +53,12 @@ export function SiteFooter() {
             <div className={s.footerContactList}>
               <div>
                 <small>Telefone &amp; WhatsApp</small>
-                <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp comercial ${COMPANY.phoneDisplay}`}
+                >
                   {COMPANY.phoneDisplay}
                 </a>
               </div>

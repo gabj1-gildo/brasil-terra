@@ -1,3 +1,43 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-600.woff2') format('woff2');
+}
+
 :root {
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -9,10 +49,10 @@
   --navy-700: #0A3A66;
   --navy-600: #164E80;
 
-  --red-600: #D92020;
-  --red-500: #FF3131;
-  --red-400: #FF5252;
-  --red-soft: rgba(255, 49, 49, 0.1);
+  --red-600: #A61717;
+  --red-500: #C81E1E;
+  --red-400: #E03131;
+  --red-soft: rgba(200, 30, 30, 0.1);
 
   --slate-950: #0B141C;
   --slate-900: #12202B;
@@ -27,8 +67,8 @@
   --slate-50: #F8FAFB;
   --white: #FFFFFF;
 
-  --whatsapp: #1FA855;
-  --whatsapp-dark: #188743;
+  --whatsapp: #157A3D;
+  --whatsapp-dark: #116332;
 
   --container-max: 1240px;
   --container-pad: clamp(1.25rem, 4vw, 3rem);

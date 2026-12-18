@@ -1043,7 +1043,7 @@
   color: var(--navy-900);
   margin-bottom: 0.2rem;
 }
-.featureItem span {
+.featureItem > div > span {
   font-size: 0.87rem;
   color: var(--slate-600);
 }

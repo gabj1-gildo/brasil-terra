@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { MaterialCatalog } from '@/components/MaterialCatalog';
@@ -11,7 +12,15 @@ export default function HomePage() {
       <JsonLd data={buildItemListSchema()} />
       <section className={s.hero}>
         <div className={s.heroMedia} aria-hidden="true">
-          <img src="/assets/images/hero-infrastructure.jpg" alt="" />
+          <Image
+            src="/assets/images/hero-infrastructure.jpg"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            quality={72}
+          />
           <div className={s.heroOverlay} />
           <div className={s.heroGridlines} />
         </div>

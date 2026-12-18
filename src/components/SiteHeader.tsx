@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -84,12 +85,14 @@ export function SiteHeader() {
       <header className={`${s.header} ${scrolled ? s.headerScrolled : ''}`}>
         <div className={`${s.container} ${s.headerInner}`}>
           <Link className={s.brand} href="/" aria-label="Brasil Terra Mineração — Página inicial">
-            <img
+            <Image
               className={s.brandLogo}
               src="/assets/logo.png"
               alt={COMPANY.name}
               width={204}
               height={26}
+              priority
+              sizes="204px"
             />
           </Link>
 
@@ -217,7 +220,13 @@ export function SiteHeader() {
         <div className={s.mobileBackdrop} onClick={() => setDrawerOpen(false)} />
         <div className={s.mobilePanel} role="dialog" aria-modal="true" aria-label="Menu principal">
           <div className={s.mobileHead}>
-            <img src="/assets/logo.png" alt={COMPANY.name} width={156} height={20} />
+            <Image
+              src="/assets/logo.png"
+              alt={COMPANY.name}
+              width={156}
+              height={20}
+              sizes="156px"
+            />
             <button
               className={s.mobileClose}
               type="button"

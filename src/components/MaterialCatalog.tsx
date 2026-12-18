@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { MATERIALS } from '@/data/materials';
@@ -56,7 +57,13 @@ export function MaterialCatalog({ variant = 'home' }: { variant?: 'home' | 'cata
                   <span className={s.materialIndex}>{mat.index}</span>
                   <span className={s.materialCat}>{mat.category}</span>
                 </div>
-                <img src={mat.image} alt={mat.imageAlt} loading="lazy" />
+                <Image
+                  src={mat.image}
+                  alt={mat.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 400px"
+                  quality={75}
+                />
                 {!mat.isOriginalPhoto && (
                   <span className={s.materialRefNote}>Ref. visual ilustrativa</span>
                 )}
@@ -74,7 +81,15 @@ export function MaterialCatalog({ variant = 'home' }: { variant?: 'home' | 'cata
                     </div>
                   ))}
                 </div>
-                <Link className={s.materialLink} href={`/materiais/${mat.slug}`}>
+                <Link
+                  className={s.materialLink}
+                  href={`/materiais/${mat.slug}`}
+                  aria-label={`${
+                    variant === 'home'
+                      ? 'Acessar ficha técnica'
+                      : 'Ver especificações e aplicações'
+                  } de ${mat.name}`}
+                >
                   <span>
                     {variant === 'home'
                       ? 'Acessar ficha técnica'

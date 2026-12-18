@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
@@ -62,7 +63,14 @@ export default async function MaterialDetailPage({
         <div className={`${s.container} ${s.productLayout}`}>
           <div className={s.productVisual}>
             <div className={s.productImgWrap}>
-              <img src={mat.image} alt={mat.imageAlt} />
+              <Image
+                src={mat.image}
+                alt={mat.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1020px) 100vw, 560px"
+                quality={80}
+              />
             </div>
             <div className={s.productVisualBar}>
               <span>{mat.code} · ARENITO ARCÓSIO</span>
