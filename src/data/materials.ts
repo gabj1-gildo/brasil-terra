@@ -230,8 +230,8 @@ export const MATERIALS: MaterialItem[] = [
     overviewText:
       'Comercializada em m³, a Brita 1 é o agregado graúdo padrão da construção civil e de centrais dosadoras de concreto. Seus indicadores físicos foram ensaiados pela Qualytec Engenharia em abril de 2024.',
     image: '/assets/images/brita-1.jpg',
-    imageAlt: 'Referência granulométrica de Brita 1',
-    isOriginalPhoto: false,
+    imageAlt: 'Amostra original de Brita 1 — Brasil Terra Mineração',
+    isOriginalPhoto: true,
     factor: 1.43,
     apps: ['concreto', 'pavimentacao', 'contencao'],
     cardSpecs: [
@@ -296,8 +296,8 @@ export const MATERIALS: MaterialItem[] = [
     overviewText:
       'Comercializada em m³, a Bica Corrida reúne frações graúdas, intermediárias e finos de britagem que se intertravam sob compactação mecânica, formando camadas de suporte consistentes para pavimentação e infraestrutura.',
     image: '/assets/images/bica-corrida.jpg',
-    imageAlt: 'Referência granulométrica de Bica Corrida',
-    isOriginalPhoto: false,
+    imageAlt: 'Amostra original de Bica Corrida — Brasil Terra Mineração',
+    isOriginalPhoto: true,
     factor: 1.6,
     apps: ['pavimentacao'],
     cardSpecs: [
@@ -361,8 +361,8 @@ export const MATERIALS: MaterialItem[] = [
     overviewText:
       'Comercializada em m³, a Pedra de Mão atende obras geotécnicas, hidráulicas e fundações robustas. Recomenda-se confirmar previamente a disponibilidade para pronta retirada e programação de volumes específicos.',
     image: '/assets/images/pedra-de-mao.jpg',
-    imageAlt: 'Referência granulométrica de Pedra de Mão',
-    isOriginalPhoto: false,
+    imageAlt: 'Amostra original de Pedra de Mão — Brasil Terra Mineração',
+    isOriginalPhoto: true,
     factor: null,
     apps: ['contencao', 'concreto'],
     cardSpecs: [
