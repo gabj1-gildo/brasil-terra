@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { TechChatFloatingWidget } from '@/components/TechAssistantChat';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { buildLocalBusinessSchema, getSiteUrl } from '@/data/seo';
 import s from '@/styles/site.module.css';
@@ -120,7 +121,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="conteudo">{children}</main>
         <SiteFooter />
-        <WhatsAppFloat />
+        <TechChatFloatingWidget>
+          <WhatsAppFloat />
+        </TechChatFloatingWidget>
       </body>
     </html>
   );

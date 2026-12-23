@@ -1,4 +1,40 @@
+import { MATERIAL_FACTORS } from './envFactors';
 import { COMPANY, MATERIALS, MaterialItem, formatPtNumber } from './materials';
+
+function joinPtList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? '';
+  return `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
+}
+
+function buildFactorFaqSummary(): string {
+  const withFactor = MATERIALS.filter((m): m is MaterialItem & { factor: number } => m.factor !== null);
+  const withoutFactor = MATERIALS.filter((m) => m.factor === null);
+
+  const clauses = withFactor.map(
+    (m) => `1 m³ de ${m.name} equivale a ${formatPtNumber(m.factor)} tonelada${m.factor === 1 ? '' : 's'}`
+  );
+  const base =
+    clauses.length > 0
+      ? `Pelos fatores operacionais de massa unitária solta utilizados na Brasil Terra Mineração: ${clauses.join('; ')}.`
+      : 'Os fatores operacionais de massa unitária solta da Brasil Terra Mineração são informados sob consulta comercial.';
+
+  if (withoutFactor.length === 0) return base;
+  const names = joinPtList(withoutFactor.map((m) => m.name));
+  return `${base} Para ${names}, a conversão é tratada sob consulta comercial.`;
+}
+
+function buildTonToM3Example(): string {
+  const b1 = MATERIAL_FACTORS['brita-1'] ?? 1.43;
+  const bc = MATERIAL_FACTORS['bica-corrida'] ?? 1.6;
+  return `Para converter toneladas em metros cúbicos, divide-se o peso em toneladas pelo fator operacional (t/m³) do material. Por exemplo, 10 toneladas de Brita 1 (fator ${formatPtNumber(b1)} t/m³) equivalem a aproximadamente ${formatPtNumber(10 / b1)} m³, e 10 toneladas de Bica Corrida (fator ${formatPtNumber(bc)} t/m³) equivalem a ${formatPtNumber(10 / bc)} m³.`;
+}
+
+export function buildFactorsInlineList(unit = 't/m³'): string {
+  const items = MATERIALS.filter(
+    (m): m is MaterialItem & { factor: number } => m.factor !== null
+  ).map((m) => `${m.name} (${formatPtNumber(m.factor)} ${unit})`);
+  return joinPtList(items);
+}
 
 export function getSiteUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -44,13 +80,11 @@ export const CATALOG_FAQS: FaqEntry[] = [
 export const CALCULATOR_FAQS: FaqEntry[] = [
   {
     question: 'Quanto pesa 1 m³ de Pó de Pedra, Brita 0, Brita 1 e Bica Corrida?',
-    answer:
-      'Pelos fatores operacionais de massa unitária solta utilizados na Brasil Terra Mineração: 1 m³ de Pó de Pedra equivale a 1,50 tonelada; 1 m³ de Brita 0 equivale a 1,44 tonelada; 1 m³ de Brita 1 equivale a 1,43 tonelada; e 1 m³ de Bica Corrida equivale a 1,60 tonelada. Para Pedra de Mão, a conversão é tratada sob consulta comercial.'
+    answer: buildFactorFaqSummary()
   },
   {
     question: 'Como converter toneladas de brita para metros cúbicos (m³)?',
-    answer:
-      'Para converter toneladas em metros cúbicos, divide-se o peso em toneladas pelo fator operacional (t/m³) do material. Por exemplo, 10 toneladas de Brita 1 (fator 1,43 t/m³) equivalem a aproximadamente 6,99 m³, e 10 toneladas de Bica Corrida (fator 1,60 t/m³) equivalem a 6,25 m³.'
+    answer: buildTonToM3Example()
   },
   {
     question: 'Por que o peso por m³ pode variar na prática da obra?',
@@ -122,7 +156,7 @@ export function buildProductSchema(mat: MaterialItem) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${mat.name} — ${COMPANY.name}`,
-    sku: mat.code,
+    sku: mat.slug,
     category: mat.category,
     description: `${mat.heroLead} ${mat.overviewText}`,
     image: `${siteUrl}${mat.image}`,
@@ -161,8 +195,7 @@ export function buildCalculatorSchema() {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
     inLanguage: 'pt-BR',
-    description:
-      'Conversor online gratuito de metros cúbicos (m³) para toneladas (t) e vice-versa para Pó de Pedra (1,50 t/m³), Brita 0 (1,44 t/m³), Brita 1 (1,43 t/m³) e Bica Corrida (1,60 t/m³).',
+    description: `Conversor online gratuito de metros cúbicos (m³) para toneladas (t) e vice-versa para ${buildFactorsInlineList('t/m³')}.`,
     offers: {
       '@type': 'Offer',
       price: '0',

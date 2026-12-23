@@ -3,8 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
-import { MATERIALS, buildWhatsAppUrl, getMaterialBySlug } from '@/data/materials';
+import { ProductQuickSimulator } from '@/components/ProductQuickSimulator';
+import { MATERIALS, getMaterialBySlug } from '@/data/materials';
+import { formatBrl, getDiscountInfo } from '@/data/priceFormatting';
 import { buildProductSchema } from '@/data/seo';
+import { getConfiguredMaterialPrices, hasAnyPriceTier } from '@/data/serverPrices';
 import s from '@/styles/site.module.css';
 
 export function generateStaticParams() {
@@ -35,8 +38,8 @@ export async function generateMetadata({
   };
 
   return {
-    title: `${mat.name} em Pirapora/MG — Especificações Técnicas e Cotação em m³`,
-    description: `${mat.name} (${mat.category}) de Arenito Arcósio da Brasil Terra Mineração em Pirapora/MG. ${mat.heroLead}`,
+    title: `${mat.name} em Pirapora/MG — Preço por m³, Ficha Técnica e Usos`,
+    description: `${mat.name} (${mat.category}) direto da Pedreira Brasil Terra em Pirapora/MG. ${mat.heroLead}`,
     keywords: [
       mat.name,
       `${mat.name} Pirapora`,
@@ -57,6 +60,17 @@ export async function generateMetadata({
   };
 }
 
+function formatBrlPerM3(val: number | null | undefined): string {
+  if (!val || val <= 0) return 'Sob consulta';
+  const isWhole = Number.isInteger(val);
+  return `${val.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: isWhole ? 0 : 2,
+    maximumFractionDigits: 2
+  })}/m³`;
+}
+
 export default async function MaterialDetailPage({
   params
 }: {
@@ -67,51 +81,182 @@ export default async function MaterialDetailPage({
   if (!mat) notFound();
 
   const others = MATERIALS.filter((m) => m.slug !== mat.slug);
+  const allPrices = getConfiguredMaterialPrices();
+  const tier = allPrices[mat.slug];
+  const showPrice = hasAnyPriceTier(tier);
 
   return (
     <>
       <JsonLd data={buildProductSchema(mat)} />
-      <section className={s.pageHero}>
-        <div className={`${s.container} ${s.pageHeroInner}`}>
-          <h1 className={s.hDisplay}>{mat.name}</h1>
-          <p className={s.lead}>{mat.heroLead}</p>
+
+      <section className={s.prodHero}>
+        <div className={s.container}>
+          <div className={s.prodTopBar}>
+            <Link className={s.prodBackLink} href="/materiais">
+              ← Voltar ao catálogo
+            </Link>
+            <nav className={s.prodSwitcher} aria-label="Alternar entre agregados">
+              {MATERIALS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/materiais/${item.slug}`}
+                  className={`${s.prodSwitchPill} ${
+                    item.slug === mat.slug ? s.prodSwitchPillActive : ''
+                  }`}
+                  aria-current={item.slug === mat.slug ? 'page' : undefined}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className={s.prodHeroGrid}>
+            <div className={s.prodHeroCopy}>
+              <div className={`${s.eyebrow} ${s.eyebrowLight}`} style={{ marginBottom: '0.35rem' }}>
+                {mat.category}
+              </div>
+              <h1>{mat.name}</h1>
+              <p>{mat.heroLead}</p>
+
+              <div className={s.prodHeroChips}>
+                {mat.cardSpecs.map((spec) => (
+                  <span className={s.prodHeroChip} key={spec.label}>
+                    {spec.label}: <strong>{spec.value}</strong>
+                  </span>
+                ))}
+                <span className={s.prodHeroChip}>
+                  Venda: <strong>Metro cúbico (m³)</strong>
+                </span>
+              </div>
+            </div>
+
+            <aside className={s.prodHeroPriceCard} aria-label="Valores por m³ para retirada">
+              {(() => {
+                const discount = getDiscountInfo(tier?.avista, tier?.cartao);
+                if (showPrice && discount.hasDiscount && tier.cartao && tier.avista) {
+                  return (
+                    <>
+                      <div className={s.prodHeroPriceTag}>
+                        <span>Retirada na Pedreira · BR 496</span>
+                        <span className={s.discountPillDark}>
+                          -{discount.discountPct}% À VISTA
+                        </span>
+                      </div>
+                      <div className={s.offerBoxDark}>
+                        <div className={s.offerTopRow}>
+                          <span style={{ color: 'var(--slate-300)' }}>
+                            De{' '}
+                            <s className={s.priceStrikeDark}>
+                              {formatBrl(tier.cartao)}/m³
+                            </s>{' '}
+                            (a prazo)
+                          </span>
+                        </div>
+                        <div className={s.offerMainRowDark}>
+                          <strong>{formatBrl(tier.avista)}/m³</strong>
+                          <span>no Pix ou Dinheiro</span>
+                        </div>
+                        <div className={s.offerSubRowDark}>
+                          Economia de {formatBrl(discount.savings)} por m³ · Cartão:{' '}
+                          {formatBrl(tier.cartao)}/m³
+                        </div>
+                      </div>
+                    </>
+                  );
+                }
+                if (showPrice) {
+                  return (
+                    <>
+                      <div className={s.prodHeroPriceTag}>
+                        <span>Retirada na Pedreira · BR 496 Km 4,5</span>
+                        <span>● Sem frete</span>
+                      </div>
+                      <div className={s.prodHeroPriceCol}>
+                        <small>À Vista (Pix / Dinheiro)</small>
+                        <strong>{formatBrlPerM3(tier.avista ?? tier.cartao)}</strong>
+                      </div>
+                    </>
+                  );
+                }
+                return (
+                  <div className={s.prodHeroPriceCol}>
+                    <small>Disponibilidade &amp; Valores</small>
+                    <strong>Sob consulta comercial</strong>
+                  </div>
+                );
+              })()}
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section className={s.section}>
-        <div className={`${s.container} ${s.productLayout}`}>
-          <div className={s.productVisual}>
-            <div className={s.productImgWrap}>
-              <Image
-                src={mat.image}
-                alt={mat.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1020px) 100vw, 560px"
-                quality={80}
-              />
+      <section className={s.aboutSectionCompact}>
+        <div className={`${s.container} ${s.prodMainGrid}`}>
+          <div className={s.prodColStack}>
+            <div className={s.prodPhotoCard}>
+              <div className={s.prodPhotoWrap}>
+                <Image
+                  src={mat.image}
+                  alt={mat.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 960px) 100vw, 560px"
+                  quality={80}
+                />
+              </div>
+              <div className={s.productVisualBar}>
+                <span>EXTRAÇÃO PRÓPRIA · ARENITO ARCÓSIO</span>
+                <span>
+                  {mat.isOriginalPhoto
+                    ? 'Amostra original · Brasil Terra'
+                    : 'Ref. visual ilustrativa'}
+                </span>
+              </div>
             </div>
-            <div className={s.productVisualBar}>
-              <span>{mat.code} · ARENITO ARCÓSIO</span>
-              <span>
-                {mat.isOriginalPhoto
-                  ? 'Amostra original · Brasil Terra'
-                  : 'Ref. visual ilustrativa'}
+
+            <div className={s.prodPracticalCard}>
+              <span className={s.prodPracticalTag}>
+                Guia Prático da Obra · Em Linguagem Simples
               </span>
+              <div className={s.prodPracticalRow}>
+                <strong>Como é conhecido na obra:</strong>
+                <p>{mat.practicalGuide.popularName}</p>
+              </div>
+              <div className={s.prodPracticalRow}>
+                <strong>Onde usar sem erro:</strong>
+                <p>{mat.practicalGuide.idealFor}</p>
+              </div>
+              <div className={`${s.prodPracticalRow} ${s.prodPracticalAlt}`}>
+                <strong>Quando escolher outro material:</strong>
+                <p>{mat.practicalGuide.whenPickOther}</p>
+              </div>
+            </div>
+
+            <div className={s.prodOverviewCard}>
+              <h2>{mat.overviewTitle}</h2>
+              <p>{mat.overviewText}</p>
+              <Link className={s.prodOverviewLink} href="/qualidade">
+                Ver matriz completa dos 4 estudos e laudos →
+              </Link>
             </div>
           </div>
 
-          <div>
-            <div className={s.eyebrow}>Ficha de Especificação</div>
-            <h2 className={s.hSection}>{mat.overviewTitle}</h2>
-            <p className={s.lead} style={{ marginTop: '1rem' }}>
-              {mat.overviewText}
-            </p>
+          <div className={s.prodColStack}>
+            <ProductQuickSimulator
+              slug={mat.slug}
+              name={mat.name}
+              factor={mat.factor}
+              tier={tier}
+            />
 
-            <div className={s.datasheetTable}>
+            <div
+              className={`${s.datasheetTable} ${s.prodDatasheetCompact}`}
+              style={{ marginTop: 0 }}
+            >
               <div className={s.datasheetHead}>
-                <span>Parâmetros Físicos Documentados</span>
-                <span>UNID.: m³</span>
+                <span>Ficha Técnica Consolidada</span>
+                <span>ABNT / DNIT</span>
               </div>
               {mat.datasheet.map((row) => (
                 <div key={row.label} className={s.datasheetRow}>
@@ -120,45 +265,16 @@ export default async function MaterialDetailPage({
                 </div>
               ))}
             </div>
-
-            <div className={s.productCtaBox}>
-              <div className={s.productCtaText}>
-                <strong>Consultar disponibilidade e volume em m³</strong>
-                <span>Atendimento comercial direto — Pirapora e região</span>
-              </div>
-              <div className={s.productCtaActions}>
-                <a
-                  className={`${s.btn} ${s.btnPrimary} ${s.productCtaPrimary}`}
-                  href={buildWhatsAppUrl(mat.whatsappConsultText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Consultar no WhatsApp →
-                </a>
-                <Link
-                  className={`${s.btn} ${s.btnOutline}`}
-                  href={`/calculadora?material=${mat.slug}`}
-                >
-                  Calcular m³ ↔ t
-                </Link>
-                <Link
-                  className={`${s.btn} ${s.btnOutline}`}
-                  href={`/contato?material=${mat.slug}#cotacao`}
-                >
-                  Cotar por formulário
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className={`${s.section} ${s.sectionMist}`}>
+      <section className={`${s.aboutSectionCompact} ${s.sectionMist}`}>
         <div className={s.container}>
-          <div className={s.sectionHeader}>
+          <div className={s.aboutSectionHeadCompact}>
             <div className={s.sectionHeaderMain}>
               <div className={s.eyebrow}>Aplicações Recomendadas</div>
-              <h2 className={s.hSection}>Onde utilizar {mat.name}.</h2>
+              <h2 className={s.aboutIntroTitle}>Principais usos de {mat.name}.</h2>
             </div>
             <p className={s.sectionHeaderAside}>
               Valide sempre a dosagem e a especificação técnica exigida pelo responsável da obra.
@@ -167,32 +283,60 @@ export default async function MaterialDetailPage({
 
           <div className={s.cardsGrid3}>
             {mat.applications.map((app) => (
-              <article key={app.tag} className={s.infoCard}>
+              <article key={app.tag} className={`${s.infoCard} ${s.infoCardCompact}`}>
                 <span className={s.infoCardTag}>{app.tag}</span>
                 <h3>{app.title}</h3>
-                <p>{app.description}</p>
+                <p style={{ marginBottom: 0 }}>{app.description}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={s.section}>
+      <section className={s.aboutSectionCompact}>
         <div className={s.container}>
-          <div className={s.sectionHeader}>
+          <div className={s.aboutSectionHeadCompact}>
             <div className={s.sectionHeaderMain}>
-              <div className={s.eyebrow}>Portfólio Completo</div>
-              <h2 className={s.hSection}>Outros agregados da linha principal.</h2>
+              <div className={s.eyebrow}>Comparar Outras Faixas</div>
+              <h2 className={s.aboutIntroTitle}>Outros agregados da Pedreira Brasil Terra.</h2>
             </div>
+            <Link className={`${s.btn} ${s.btnOutline} ${s.btnSm}`} href="/materiais">
+              Ver comparativo completo →
+            </Link>
           </div>
+
           <div className={s.otherMaterials}>
-            {others.map((o) => (
-              <Link key={o.slug} className={s.otherMatLink} href={`/materiais/${o.slug}`}>
-                <small>{o.code}</small>
-                <strong>{o.name}</strong>
-                <span>{o.otherShortSpec}</span>
-              </Link>
-            ))}
+            {others.map((o) => {
+              const oTier = allPrices[o.slug];
+              const oDisc = getDiscountInfo(oTier?.avista, oTier?.cartao);
+              return (
+                <Link key={o.slug} className={s.otherMatCardRich} href={`/materiais/${o.slug}`}>
+                  <span className={s.otherMatThumb}>
+                    <Image src={o.image} alt={o.imageAlt} fill sizes="56px" quality={65} />
+                  </span>
+                  <span className={s.otherMatBody}>
+                    <small>
+                      {oDisc.hasDiscount && oTier?.cartao && oTier?.avista ? (
+                        <>
+                          <s className={s.priceStrikeLight} style={{ marginRight: '0.3rem' }}>
+                            {formatBrl(oTier.cartao, true)}
+                          </s>
+                          <span style={{ color: '#065f46', fontWeight: 700 }}>
+                            {formatBrl(oTier.avista, true)}/m³ à vista
+                          </span>
+                        </>
+                      ) : oTier?.avista ? (
+                        `À vista ${formatBrlPerM3(oTier.avista)}`
+                      ) : (
+                        o.category
+                      )}
+                    </small>
+                    <strong>{o.name}</strong>
+                    <span>{o.otherShortSpec}</span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

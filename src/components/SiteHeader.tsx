@@ -138,7 +138,7 @@ export function SiteHeader() {
                       <span className={s.dropdownTitle}>{mat.name}</span>
                       <span className={s.dropdownSub}>{mat.dropdownSubtitle}</span>
                     </span>
-                    <span className={s.dropdownCode}>{mat.code}</span>
+                    <span className={s.dropdownCode} aria-hidden="true">→</span>
                   </Link>
                 ))}
                 <div className={s.dropdownFooter}>
@@ -267,7 +267,7 @@ export function SiteHeader() {
                     ) : (
                       mat.name
                     )}
-                    <span>{mat.code}</span>
+                    <span aria-hidden="true">→</span>
                   </Link>
                 ))}
               </div>

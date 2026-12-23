@@ -7,19 +7,23 @@ export function FaqSection({
   title,
   aside,
   faqs,
-  mist = false
+  mist = false,
+  compact = false
 }: {
   eyebrow?: string;
   title: string;
   aside?: string;
   faqs: FaqEntry[];
   mist?: boolean;
+  compact?: boolean;
 }) {
   return (
-    <section className={`${s.section} ${mist ? s.sectionMist : ''}`}>
+    <section
+      className={`${compact ? s.aboutSectionCompact : s.section} ${mist ? s.sectionMist : ''}`}
+    >
       <JsonLd data={buildFaqSchema(faqs)} />
       <div className={s.container}>
-        <div className={s.sectionHeader}>
+        <div className={compact ? s.aboutSectionHeadCompact : s.sectionHeader}>
           <div className={s.sectionHeaderMain}>
             <div className={s.eyebrow}>{eyebrow}</div>
             <h2 className={s.hSection}>{title}</h2>

@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
+import { MaterialFactorSlug } from '@/data/envFactors';
 import {
   COMPANY,
   MATERIALS,
@@ -11,6 +12,8 @@ import {
   formatPtNumber,
   parsePtNumber
 } from '@/data/materials';
+import { formatBrl, getDiscountInfo } from '@/data/priceFormatting';
+import { MaterialPriceTier } from '@/data/serverPrices';
 import s from '@/styles/site.module.css';
 
 interface QuoteOption {
@@ -43,12 +46,19 @@ interface QuoteRow {
   lastEdited: 'm3' | 'ton';
 }
 
-export function QuoteForm() {
+type PaymentPreference = 'Consultar à vista e cartão' | 'À vista (Dinheiro ou Pix)' | 'Cartão';
+
+export function QuoteForm({
+  prices
+}: {
+  prices?: Record<MaterialFactorSlug, MaterialPriceTier>;
+}) {
   const searchParams = useSearchParams();
   const [nome, setNome] = useState('');
   const [nomeError, setNomeError] = useState(false);
   const [empresa, setEmpresa] = useState('');
   const [logistica, setLogistica] = useState('Consultar retirada e entrega');
+  const [pagamento, setPagamento] = useState<PaymentPreference>('Consultar à vista e cartão');
   const [cidade, setCidade] = useState('');
   const [detalhes, setDetalhes] = useState('');
   const [rows, setRows] = useState<QuoteRow[]>([
@@ -69,6 +79,17 @@ export function QuoteForm() {
       setRows([{ id: 1, materialKey: targetKey, m3: qVol, ton: computedTon, lastEdited: 'm3' }]);
     }
   }, [searchParams]);
+
+  const getTierForKey = (key: string): MaterialPriceTier | null => {
+    if (!prices || key === 'outro') return null;
+    return prices[key as MaterialFactorSlug] ?? null;
+  };
+
+  const hasAnyConfiguredPrice = prices
+    ? Object.values(prices).some(
+        (t) => (t.avista !== null && t.avista > 0) || (t.cartao !== null && t.cartao > 0)
+      )
+    : false;
 
   const selectedKeys = rows.map((r) => r.materialKey);
   const nextAvailable = QUOTE_OPTIONS.find((o) => !selectedKeys.includes(o.key));
@@ -153,6 +174,34 @@ export function QuoteForm() {
     return Number.isFinite(v) && v > 0 ? acc + v : acc;
   }, 0);
 
+  // Cálculo da prévia financeira (à vista e cartão)
+  let totalAvista = 0;
+  let totalCartao = 0;
+  let pricedRowsWithVolume = 0;
+  let hasUnpricedAvistaWithVolume = false;
+  let hasUnpricedCartaoWithVolume = false;
+
+  rows.forEach((r) => {
+    const m3 = parsePtNumber(r.m3);
+    if (!Number.isFinite(m3) || m3 <= 0) return;
+    const tier = getTierForKey(r.materialKey);
+
+    if (tier?.avista && tier.avista > 0) {
+      totalAvista += m3 * tier.avista;
+      pricedRowsWithVolume++;
+    } else {
+      hasUnpricedAvistaWithVolume = true;
+    }
+
+    if (tier?.cartao && tier.cartao > 0) {
+      totalCartao += m3 * tier.cartao;
+    } else {
+      hasUnpricedCartaoWithVolume = true;
+    }
+  });
+
+  const needsFreightQuote = logistica.toLowerCase().includes('entrega');
+
   const buildMessage = (formatted: boolean) => {
     const b = (text: string) => (formatted ? `*${text}*` : text);
     const pad1 = formatted ? '\u00A0\u00A0' : '  ';
@@ -170,6 +219,7 @@ export function QuoteForm() {
     lines.push(`${pad1}❖ ${b('Materiais solicitados:')}`);
     rows.forEach((row) => {
       const opt = QUOTE_OPTIONS.find((o) => o.key === row.materialKey);
+      const tier = getTierForKey(row.materialKey);
       const m3 = parsePtNumber(row.m3);
       const ton = parsePtNumber(row.ton);
       let qty = 'volume a definir';
@@ -178,18 +228,50 @@ export function QuoteForm() {
         if (opt?.factor && Number.isFinite(ton) && ton > 0) {
           qty += ` (≈ ${formatPtNumber(ton)} t)`;
         }
+        if (tier?.avista && tier.avista > 0) {
+          qty += ` · Prévia: R$ ${formatPtNumber(m3 * tier.avista)} à vista`;
+          if (tier.cartao && tier.cartao > 0) {
+            qty += ` / R$ ${formatPtNumber(m3 * tier.cartao)} cartão`;
+          }
+        }
       }
       lines.push(`${pad2}➢ ${opt?.name || row.materialKey} — ${qty}`);
     });
+
     if (rows.length > 1 && totalM3 > 0) {
-      let tot = `${pad1}❖ ${b('Total consolidado:')} ${formatPtNumber(totalM3)} m³`;
+      let tot = `${pad1}❖ ${b('Volume total:')} ${formatPtNumber(totalM3)} m³`;
       if (totalTon > 0) tot += ` (≈ ${formatPtNumber(totalTon)} t)`;
       lines.push(tot);
     }
+
+    if (totalAvista > 0 || totalCartao > 0) {
+      const parts: string[] = [];
+      if (totalAvista > 0) {
+        parts.push(
+          `R$ ${formatPtNumber(totalAvista)} à vista (Pix/Dinheiro)${
+            hasUnpricedAvistaWithVolume ? ' + item sob consulta' : ''
+          }`
+        );
+      }
+      if (totalCartao > 0) {
+        parts.push(
+          `R$ ${formatPtNumber(totalCartao)} no cartão${
+            hasUnpricedCartaoWithVolume ? ' + item sob consulta' : ''
+          }`
+        );
+      }
+      lines.push(
+        `${pad1}❖ ${b('Prévia dos materiais (base retirada):')} ${parts.join(' | ')}${
+          needsFreightQuote ? ' (+ frete a cotar)' : ''
+        }`
+      );
+    }
+
+    if (pagamento) lines.push(`${pad1}❖ ${b('Pagamento pretendido:')} ${pagamento}`);
     if (logistica) lines.push(`${pad1}❖ ${b('Modalidade:')} ${logistica}`);
     if (cidade.trim()) lines.push(`${pad1}❖ ${b('Local da obra / Cidade:')} ${cidade.trim()}`);
     if (detalhes.trim()) lines.push(`${pad1}❖ ${b('Observações:')} ${detalhes.trim()}`);
-    lines.push('', 'Aguardo o retorno com os valores e as condições comerciais. Obrigado!');
+    lines.push('', 'Aguardo a confirmação e disponibilidade. Obrigado!');
     return lines.join('\n');
   };
 
@@ -222,13 +304,321 @@ export function QuoteForm() {
   };
 
   return (
-    <form className={s.formGrid} onSubmit={handleSubmit} noValidate>
+    <form className={s.quoteFormFlow} onSubmit={handleSubmit} noValidate>
+      <div className={s.quoteStepHead}>
+        <span className={s.quoteStepNum}>1</span>
+        <div>
+          <strong>Materiais e volumes</strong>
+          <small>Escolha o que precisa e quanto. A conversão m³ ↔ ton é automática.</small>
+        </div>
+      </div>
+
+      <div className={s.quoteItemsBlock}>
+        <div className={s.quoteItemsHead}>
+          <strong>Materiais do orçamento *</strong>
+          <span>{hasAnyConfiguredPrice ? 'm³ ↔ ton + prévia R$' : 'm³ ↔ ton vinculado'}</span>
+        </div>
+
+        <div className={s.quoteItemsList}>
+          {rows.map((row) => {
+            const opt = QUOTE_OPTIONS.find((o) => o.key === row.materialKey);
+            const hasFactor = Boolean(opt?.factor);
+            const tier = getTierForKey(row.materialKey);
+            const m3Num = parsePtNumber(row.m3);
+            const validM3 = Number.isFinite(m3Num) && m3Num > 0;
+
+            return (
+              <div key={row.id} className={s.quoteItemCard}>
+                <div className={s.quoteItemRow}>
+                  <div className={s.formField}>
+                    <label htmlFor={`qi-mat-${row.id}`}>Material</label>
+                    <select
+                      id={`qi-mat-${row.id}`}
+                      value={row.materialKey}
+                      onChange={(e) => updateRowMaterial(row.id, e.target.value)}
+                      required
+                    >
+                      {QUOTE_OPTIONS.map((o) => (
+                        <option
+                          key={o.key}
+                          value={o.key}
+                          disabled={o.key !== row.materialKey && selectedKeys.includes(o.key)}
+                        >
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className={s.formField}>
+                    <label htmlFor={`qi-m3-${row.id}`}>Volume (m³)</label>
+                    <input
+                      id={`qi-m3-${row.id}`}
+                      className={s.quoteItemMono}
+                      type="text"
+                      inputMode="decimal"
+                      autoComplete="off"
+                      placeholder="0,00"
+                      value={row.m3}
+                      onChange={(e) => updateRowM3(row.id, e.target.value)}
+                    />
+                  </div>
+
+                  <div className={s.formField}>
+                    <label htmlFor={`qi-ton-${row.id}`}>Peso (ton)</label>
+                    <input
+                      id={`qi-ton-${row.id}`}
+                      className={s.quoteItemMono}
+                      type="text"
+                      inputMode="decimal"
+                      autoComplete="off"
+                      disabled={!hasFactor}
+                      placeholder={hasFactor ? '0,00' : 'Sob consulta'}
+                      value={row.ton}
+                      onChange={(e) => updateRowTon(row.id, e.target.value)}
+                    />
+                  </div>
+
+                  {rows.length > 1 && (
+                    <button
+                      className={s.quoteItemRemove}
+                      type="button"
+                      title="Remover material"
+                      aria-label="Remover material"
+                      onClick={() => removeRow(row.id)}
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                {tier && (tier.avista || tier.cartao) ? (
+                  <div className={s.quoteItemPriceBar}>
+                    {(() => {
+                      const disc = getDiscountInfo(tier.avista, tier.cartao);
+                      return (
+                        <>
+                          <span>
+                            Unitário (retirada):{' '}
+                            {disc.hasDiscount && tier.cartao && tier.avista ? (
+                              <>
+                                <s className={s.priceStrikeLight} style={{ marginRight: '0.3rem' }}>
+                                  {formatBrl(tier.cartao)}
+                                </s>
+                                <strong style={{ color: '#065f46' }}>
+                                  {formatBrl(tier.avista)}/m³ à vista (-{disc.discountPct}%)
+                                </strong>
+                              </>
+                            ) : tier.avista ? (
+                              <strong>R$ {formatPtNumber(tier.avista)}/m³ (Pix/Dinheiro)</strong>
+                            ) : tier.cartao ? (
+                              <strong>R$ {formatPtNumber(tier.cartao)}/m³ (Cartão)</strong>
+                            ) : null}
+                          </span>
+
+                          {validM3 ? (
+                            <span className={s.quoteItemSubtotal}>
+                              Subtotal:{' '}
+                              {disc.hasDiscount && tier.cartao && tier.avista ? (
+                                <>
+                                  <s
+                                    className={s.priceStrikeLight}
+                                    style={{ marginRight: '0.35rem' }}
+                                  >
+                                    {formatBrl(m3Num * tier.cartao)}
+                                  </s>
+                                  <strong style={{ color: '#065f46' }}>
+                                    {formatBrl(m3Num * tier.avista)} à vista
+                                  </strong>
+                                </>
+                              ) : tier.avista ? (
+                                <strong>R$ {formatPtNumber(m3Num * tier.avista)} à vista</strong>
+                              ) : tier.cartao ? (
+                                <span>R$ {formatPtNumber(m3Num * tier.cartao)} cartão</span>
+                              ) : null}
+                            </span>
+                          ) : null}
+                        </>
+                      );
+                    })()}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className={s.quoteItemsFooter}>
+          <button
+            className={s.btnAddItem}
+            type="button"
+            disabled={!nextAvailable}
+            onClick={addRow}
+          >
+            {nextAvailable ? '+ Adicionar outro material' : 'Todos os materiais já incluídos'}
+          </button>
+          <div className={s.quoteTotals} aria-live="polite">
+            <span>
+              Total: <strong>{formatPtNumber(totalM3)} m³</strong>
+            </span>
+            <span>
+              Peso est.: <strong>{formatPtNumber(totalTon)} t</strong>
+            </span>
+          </div>
+        </div>
+
+        {hasAnyConfiguredPrice ? (
+          <div className={s.quotePricePreview} aria-live="polite">
+            <div className={s.quotePricePreviewHead}>
+              <span>Prévia Estimada dos Materiais (Base Retirada na Pedreira)</span>
+              {needsFreightQuote ? <em>+ frete a cotar</em> : <em>BR 496 · Km 4,5</em>}
+            </div>
+
+            {pricedRowsWithVolume > 0 || totalCartao > 0 ? (
+              (() => {
+                const totDisc = getDiscountInfo(totalAvista, totalCartao);
+                const canShowDiscount =
+                  totDisc.hasDiscount &&
+                  !hasUnpricedAvistaWithVolume &&
+                  !hasUnpricedCartaoWithVolume;
+
+                if (canShowDiscount && pagamento !== 'Cartão') {
+                  return (
+                    <div className={s.offerBoxDark}>
+                      <div className={s.offerTopRow}>
+                        <span style={{ color: 'var(--slate-300)' }}>
+                          Valor a prazo (cartão):{' '}
+                          <s className={s.priceStrikeDark}>{formatBrl(totalCartao)}</s>
+                        </span>
+                        <span className={s.discountPillDark}>
+                          Economize {formatBrl(totDisc.savings)} (-{totDisc.discountPct}% à vista)
+                        </span>
+                      </div>
+                      <div className={s.offerMainRowDark}>
+                        <strong>{formatBrl(totalAvista)}</strong>
+                        <span>à vista no Pix ou Dinheiro</span>
+                      </div>
+                      <div className={s.offerSubRowDark}>
+                        Preferindo pagar no cartão, o total estimado é {formatBrl(totalCartao)}.
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className={s.quotePriceGrid}>
+                    <div
+                      className={`${s.quotePriceBox} ${
+                        pagamento === 'À vista (Dinheiro ou Pix)' ? s.quotePriceBoxHighlight : ''
+                      }`}
+                    >
+                      <small>À Vista c/ Desconto (Dinheiro ou Pix)</small>
+                      <strong>
+                        {totalAvista > 0
+                          ? `R$ ${formatPtNumber(totalAvista)}${
+                              hasUnpricedAvistaWithVolume ? ' *' : ''
+                            }`
+                          : 'Sob consulta'}
+                      </strong>
+                    </div>
+
+                    <div
+                      className={`${s.quotePriceBox} ${
+                        pagamento === 'Cartão' ? s.quotePriceBoxHighlight : ''
+                      }`}
+                    >
+                      <small>Valor a Prazo (Cartão)</small>
+                      <strong>
+                        {totalCartao > 0
+                          ? `R$ ${formatPtNumber(totalCartao)}${
+                              hasUnpricedCartaoWithVolume ? ' *' : ''
+                            }`
+                          : 'Sob consulta'}
+                      </strong>
+                    </div>
+                  </div>
+                );
+              })()
+            ) : (
+              <p className={s.quotePriceEmpty}>
+                Digite o volume em <strong>m³</strong> (ou peso em <strong>toneladas</strong>) acima
+                para ver na hora a prévia de valor à vista e no cartão.
+              </p>
+            )}
+
+            <p className={s.quotePriceNote}>
+              {needsFreightQuote
+                ? 'Prévia referente aos materiais na pedreira. O valor do frete até o local da obra será calculado pela nossa equipe comercial.'
+                : 'Valores de referência para retirada na pedreira em Pirapora/MG. Condições especiais para grandes volumes sob confirmação comercial.'}
+            </p>
+          </div>
+        ) : null}
+      </div>
+
+      <div className={s.quoteStepHead}>
+        <span className={s.quoteStepNum}>2</span>
+        <div>
+          <strong>Retirada, entrega e pagamento</strong>
+          <small>Informe como prefere receber e pagar.</small>
+        </div>
+      </div>
+
+      <div className={s.quoteStepGrid}>
+      <div className={s.formField}>
+        <label htmlFor="q-logistica">Modalidade de atendimento</label>
+        <select
+          id="q-logistica"
+          value={logistica}
+          onChange={(e) => setLogistica(e.target.value)}
+        >
+          <option value="Consultar retirada e entrega">Consultar retirada e entrega</option>
+          <option value="Retirada na unidade (BR 496 Km 4,5)">
+            Retirada na unidade (BR 496 Km 4,5)
+          </option>
+          <option value="Consultar entrega na obra">Consultar entrega na obra</option>
+        </select>
+      </div>
+
+      <div className={s.formField}>
+        <label htmlFor="q-pagamento">Forma de pagamento pretendida</label>
+        <select
+          id="q-pagamento"
+          value={pagamento}
+          onChange={(e) => setPagamento(e.target.value as PaymentPreference)}
+        >
+          <option value="Consultar à vista e cartão">Consultar à vista e cartão</option>
+          <option value="À vista (Dinheiro ou Pix)">À vista (Dinheiro ou Pix)</option>
+          <option value="Cartão">Cartão</option>
+        </select>
+      </div>
+
+      <div className={`${s.formField} ${s.formFieldFull}`}>
+        <label htmlFor="q-cidade">Município / Local da obra</label>
+        <input
+          id="q-cidade"
+          type="text"
+          placeholder="Ex.: Pirapora / MG"
+          value={cidade}
+          onChange={(e) => setCidade(e.target.value)}
+        />
+      </div>
+      </div>
+
+      <div className={s.quoteStepHead}>
+        <span className={s.quoteStepNum}>3</span>
+        <div>
+          <strong>Seus dados</strong>
+          <small>Para o comercial identificar e retornar seu pedido.</small>
+        </div>
+      </div>
+
+      <div className={s.quoteStepGrid}>
       <div className={s.formField}>
         <label htmlFor="q-nome">Seu nome *</label>
         <input
           id="q-nome"
           type="text"
-          placeholder="Ex.: Eng. Carlos Silva"
+          placeholder="Ex.: Carlos Silva"
           required
           aria-invalid={nomeError}
           style={nomeError ? { borderColor: 'var(--red-500)' } : undefined}
@@ -256,144 +646,21 @@ export function QuoteForm() {
         />
       </div>
 
-      <div className={s.quoteItemsBlock}>
-        <div className={s.quoteItemsHead}>
-          <strong>Materiais do orçamento *</strong>
-          <span>m³ ↔ ton vinculado</span>
-        </div>
-
-        <div className={s.quoteItemsList}>
-          {rows.map((row) => {
-            const opt = QUOTE_OPTIONS.find((o) => o.key === row.materialKey);
-            const hasFactor = Boolean(opt?.factor);
-
-            return (
-              <div key={row.id} className={s.quoteItemRow}>
-                <div className={s.formField}>
-                  <label htmlFor={`qi-mat-${row.id}`}>Material</label>
-                  <select
-                    id={`qi-mat-${row.id}`}
-                    value={row.materialKey}
-                    onChange={(e) => updateRowMaterial(row.id, e.target.value)}
-                    required
-                  >
-                    {QUOTE_OPTIONS.map((o) => (
-                      <option
-                        key={o.key}
-                        value={o.key}
-                        disabled={o.key !== row.materialKey && selectedKeys.includes(o.key)}
-                      >
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className={s.formField}>
-                  <label htmlFor={`qi-m3-${row.id}`}>Volume (m³)</label>
-                  <input
-                    id={`qi-m3-${row.id}`}
-                    className={s.quoteItemMono}
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="0,00"
-                    value={row.m3}
-                    onChange={(e) => updateRowM3(row.id, e.target.value)}
-                  />
-                </div>
-
-                <div className={s.formField}>
-                  <label htmlFor={`qi-ton-${row.id}`}>Peso (ton)</label>
-                  <input
-                    id={`qi-ton-${row.id}`}
-                    className={s.quoteItemMono}
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    disabled={!hasFactor}
-                    placeholder={hasFactor ? '0,00' : 'Sob consulta'}
-                    value={row.ton}
-                    onChange={(e) => updateRowTon(row.id, e.target.value)}
-                  />
-                </div>
-
-                {rows.length > 1 && (
-                  <button
-                    className={s.quoteItemRemove}
-                    type="button"
-                    title="Remover material"
-                    aria-label="Remover material"
-                    onClick={() => removeRow(row.id)}
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className={s.quoteItemsFooter}>
-          <button
-            className={s.btnAddItem}
-            type="button"
-            disabled={!nextAvailable}
-            onClick={addRow}
-          >
-            {nextAvailable ? '+ Adicionar outro material' : 'Todos os materiais já incluídos'}
-          </button>
-          <div className={s.quoteTotals} aria-live="polite">
-            <span>
-              Total: <strong>{formatPtNumber(totalM3)} m³</strong>
-            </span>
-            <span>
-              Peso est.: <strong>{formatPtNumber(totalTon)} t</strong>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className={s.formField}>
-        <label htmlFor="q-logistica">Modalidade de atendimento</label>
-        <select
-          id="q-logistica"
-          value={logistica}
-          onChange={(e) => setLogistica(e.target.value)}
-        >
-          <option value="Consultar retirada e entrega">Consultar retirada e entrega</option>
-          <option value="Retirada na unidade (BR 496 Km 4,5)">
-            Retirada na unidade (BR 496 Km 4,5)
-          </option>
-          <option value="Consultar entrega na obra">Consultar entrega na obra</option>
-        </select>
-      </div>
-
-      <div className={s.formField}>
-        <label htmlFor="q-cidade">Município / Local da obra</label>
-        <input
-          id="q-cidade"
-          type="text"
-          placeholder="Ex.: Pirapora / MG"
-          value={cidade}
-          onChange={(e) => setCidade(e.target.value)}
-        />
-      </div>
-
       <div className={`${s.formField} ${s.formFieldFull}`}>
-        <label htmlFor="q-detalhes">Aplicação ou observações técnicas</label>
+        <label htmlFor="q-detalhes">Aplicação ou observações</label>
         <textarea
           id="q-detalhes"
           rows={3}
-          placeholder="Ex.: Concreto estrutural fck 30 MPa, cronograma de entrega semanal, etc."
+          placeholder="Ex.: Concreto para laje, entrega programada, etc."
           value={detalhes}
           onChange={(e) => setDetalhes(e.target.value)}
         />
       </div>
+      </div>
 
       <div className={s.formActions}>
         <button className={`${s.btn} ${s.btnPrimary}`} type="submit">
-          Solicitar cotação →
+          Solicitar cotação no WhatsApp →
         </button>
         <button className={`${s.btn} ${s.btnOutline}`} type="button" onClick={handleEmail}>
           Enviar por E-mail

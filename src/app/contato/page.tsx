@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { QuoteForm } from '@/components/QuoteForm';
 import { COMPANY, buildWhatsAppUrl } from '@/data/materials';
+import { getConfiguredMaterialPrices } from '@/data/serverPrices';
 import s from '@/styles/site.module.css';
 
 export const metadata: Metadata = {
@@ -18,109 +19,134 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contato' }
 };
 
+const HOW_IT_WORKS = [
+  {
+    title: 'Monte seu pedido',
+    text: 'Escolha os materiais e informe o volume em m³ ou o peso em toneladas.'
+  },
+  {
+    title: 'Veja a prévia de valores',
+    text: 'O total estimado à vista (Pix/Dinheiro) e no cartão aparece na hora, antes de enviar.'
+  },
+  {
+    title: 'Confirme com o comercial',
+    text: 'Enviamos tudo pronto ao WhatsApp para confirmar estoque, frete e condições.'
+  }
+];
+
 export default function ContatoPage() {
+  const materialPrices = getConfiguredMaterialPrices();
+
   return (
     <>
-      <section className={s.pageHero}>
-        <div className={`${s.container} ${s.pageHeroInner}`}>
-          <h1 className={s.hDisplay}>Fale diretamente com o comercial da Brasil Terra.</h1>
-          <p className={s.lead}>
-            Informe os materiais, volumes em m³ ou peso em toneladas e a aplicação da sua obra.
-            Nossa equipe retorna com disponibilidade atual e condições de fornecimento.
-          </p>
+      <section className={s.contactHero}>
+        <div className={`${s.container} ${s.contactHeroInner}`}>
+          <div className={s.contactHeroCopy}>
+            <div className={s.eyebrow}>Contato &amp; Orçamento</div>
+            <h1>Peça seu orçamento em poucos minutos.</h1>
+            <p>
+              Monte o pedido, confira a prévia de valores e envie direto ao comercial da pedreira.
+            </p>
+          </div>
+
+          <div className={s.contactQuick}>
+            <a
+              className={`${s.btn} ${s.contactQuickWa}`}
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chamar no WhatsApp
+            </a>
+            <a className={`${s.btn} ${s.btnGhostLight}`} href={COMPANY.phoneHref}>
+              Ligar
+            </a>
+            <a className={`${s.btn} ${s.btnGhostLight}`} href={`mailto:${COMPANY.email}`}>
+              E-mail
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className={`${s.section} ${s.sectionMist}`} id="cotacao">
-        <div className={`${s.container} ${s.splitGrid} ${s.splitGridStart}`}>
-          <div>
-            <div className={s.eyebrow}>Canais Oficiais</div>
-            <h2 className={s.hSection}>Atendimento objetivo para sua programação de obra.</h2>
-            <p style={{ color: 'var(--slate-600)', margin: '0.85rem 0 1.75rem' }}>
-              O WhatsApp é nosso canal prioritário para respostas rápidas sobre estoque em pátio,
-              retirada na unidade da BR 496 e cotações comerciais.
-            </p>
+      <section className={`${s.section} ${s.sectionMist} ${s.contactSection}`} id="cotacao">
+        <div className={`${s.container} ${s.contactLayout}`}>
+          <aside className={s.contactAside}>
+            <div className={s.contactSteps}>
+              <div className={s.contactAsideTitle}>Como funciona</div>
+              <ol>
+                {HOW_IT_WORKS.map((step, idx) => (
+                  <li key={step.title}>
+                    <span className={s.contactStepNum}>{idx + 1}</span>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <p>{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-            <div className={s.contactCards}>
-              <div className={s.contactChannel}>
-                <div className={s.contactIcon}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </div>
-                <div>
-                  <small>WhatsApp &amp; Telefone Comercial</small>
-                  <strong>
-                    <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                      {COMPANY.phoneDisplay}
-                    </a>
-                  </strong>
-                  <p>Canal direto para consulta de disponibilidade, volumes e prazos.</p>
-                </div>
-              </div>
+            <div className={s.contactInfoCard}>
+              <div className={s.contactAsideTitle}>Onde estamos</div>
 
-              <div className={s.contactChannel}>
-                <div className={s.contactIcon}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                </div>
-                <div>
-                  <small>E-mail Comercial</small>
-                  <strong>
-                    <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-                  </strong>
-                  <p>Envio de cotações formais, especificações de edital e cadastros.</p>
-                </div>
-              </div>
-
-              <div className={s.contactChannel}>
-                <div className={s.contactIcon}>
+              <a
+                className={s.contactInfoRow}
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className={s.contactInfoIcon}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                </div>
-                <div>
-                  <small>Endereço da Pedreira / Britagem</small>
-                  <strong>
-                    <a
-                      href={COMPANY.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                    >
-                      {COMPANY.addressLine1} ↗
-                    </a>
-                  </strong>
-                  <p>
-                    {COMPANY.addressLine2} ·{' '}
-                    <a
-                      href={COMPANY.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: 'var(--navy-800)', fontWeight: 600 }}
-                    >
-                      Abrir rota no Google Maps
-                    </a>
-                  </p>
-                </div>
-              </div>
+                </span>
+                <span>
+                  <small>Pedreira / Britagem</small>
+                  <strong>{COMPANY.addressLine1}</strong>
+                  <em>{COMPANY.addressLine2} · Abrir rota no Maps ↗</em>
+                </span>
+              </a>
+
+              <a className={s.contactInfoRow} href={COMPANY.phoneHref}>
+                <span className={s.contactInfoIcon}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span>
+                  <small>Telefone &amp; WhatsApp</small>
+                  <strong>{COMPANY.phoneDisplay}</strong>
+                  <em>Disponibilidade, volumes e prazos</em>
+                </span>
+              </a>
+
+              <a className={s.contactInfoRow} href={`mailto:${COMPANY.email}`}>
+                <span className={s.contactInfoIcon}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <span>
+                  <small>E-mail comercial</small>
+                  <strong>{COMPANY.email}</strong>
+                  <em>Cotações formais e cadastros</em>
+                </span>
+              </a>
             </div>
-          </div>
+          </aside>
 
           <div className={s.quoteCard}>
-            <div className={s.eyebrow}>Solicitação Estruturada</div>
-            <h3 className={s.hCard} style={{ marginBottom: '0.4rem' }}>
-              Montar pedido de cotação
-            </h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--slate-600)', marginBottom: '1.5rem' }}>
-              Adicione um ou mais materiais com conversão automática entre m³ e toneladas e envie
-              diretamente ao WhatsApp ou e-mail comercial.
-            </p>
+            <div className={s.quoteCardHead}>
+              <div>
+                <div className={s.eyebrow}>Pedido de cotação</div>
+                <h2 className={s.hCard}>Monte seu orçamento</h2>
+              </div>
+              <span className={s.quoteCardBadge}>Prévia de valores na hora</span>
+            </div>
             <Suspense fallback={null}>
-              <QuoteForm />
+              <QuoteForm prices={materialPrices} />
             </Suspense>
           </div>
         </div>
@@ -134,7 +160,8 @@ export default function ContatoPage() {
               Deseja conferir as especificações de cada agregado antes de cotar?
             </h2>
             <p>
-              Explore nosso catálogo completo com aplicações recomendadas e indicadores laboratoriais.
+              Explore nosso catálogo completo com aplicações recomendadas e indicadores
+              laboratoriais.
             </p>
           </div>
           <div className={s.ctaActions}>

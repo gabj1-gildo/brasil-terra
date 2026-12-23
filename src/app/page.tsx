@@ -2,15 +2,89 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { MaterialCatalog } from '@/components/MaterialCatalog';
-import { COMPANY, buildWhatsAppUrl } from '@/data/materials';
+import { TechChatTriggerButton } from '@/components/TechChatTriggerButton';
+import { COMPANY, MATERIALS, buildWhatsAppUrl, formatPtNumber } from '@/data/materials';
+import { formatBrl, getDiscountInfo } from '@/data/priceFormatting';
 import { buildItemListSchema } from '@/data/seo';
+import { getConfiguredMaterialPrices } from '@/data/serverPrices';
 import s from '@/styles/site.module.css';
 
+const HOME_KPIS = [
+  {
+    code: 'Jazida Própria',
+    title: 'Arenito Arcósio',
+    desc: 'Rocha sã de alta densidade (2,68 g/cm³), apenas 0,67% de absorção e britagem em 5 estágios.'
+  },
+  {
+    code: 'Pureza Mineral',
+    title: '91,2% Equiv. Areia',
+    desc: 'Agregados limpos (< 0,4% pulverulento) que aumentam a resistência e economizam cimento.'
+  },
+  {
+    code: 'Concreto & Asfalto',
+    title: '15 a 30+ MPa',
+    desc: 'Desempenho comprovado em 4 estudos técnicos segundo normas ABNT NBR 7211 e DNIT.'
+  },
+  {
+    code: 'Acesso Direto',
+    title: 'BR 496 · Km 4,5',
+    desc: 'Retirada ágil na pedreira em Pirapora/MG ou entrega programada · Pix, dinheiro e cartão.'
+  }
+] as const;
+
+const HOME_QUICK_GUIDE = [
+  {
+    tag: 'Concreto Estrutural',
+    title: 'Pilares, Vigas, Sapatas e Laje Maciça',
+    desc: 'Alta resistência estrutural (20 a 30+ MPa) com ótimo travamento entre as ferragens.',
+    rec: 'Brita 1 (ou Brita 1 + Brita 0)',
+    href: '/materiais/brita-1'
+  },
+  {
+    tag: 'Pisos & Canaletas',
+    title: 'Contrapiso, Calçada, Vergas e Laje Pré',
+    desc: 'Pedra miúda fácil de sarrafear na régua e que preenche lugares estreitos.',
+    rec: 'Brita 0 (Pedrisco)',
+    href: '/materiais/brita-0'
+  },
+  {
+    tag: 'Assentamento & Blocos',
+    title: 'Bloquetes (Pavers) e Pré-Moldados',
+    desc: 'Fino de britagem com 91,2% de pureza, sem barro, para nivelamento firme.',
+    rec: 'Pó de Pedra',
+    href: '/materiais/po-de-pedra'
+  },
+  {
+    tag: 'Tráfego Pesado',
+    title: 'Pátio de Caminhões, Garagem e Estrada',
+    desc: 'Britas + finos que fecham os vazios na compactação e não afundam sob carga.',
+    rec: 'Bica Corrida (Cascalho)',
+    href: '/materiais/bica-corrida'
+  },
+  {
+    tag: 'Área Externa Limpa',
+    title: 'Forrar Quintal sem Lama, Jardim e Dreno',
+    desc: 'Pedra limpa sem pó solto: acaba com o barro na chuva e drena a água rápido.',
+    rec: 'Brita 1 ou Brita 0',
+    href: '/materiais/brita-1'
+  },
+  {
+    tag: 'Contenção Pesada',
+    title: 'Muro de Arrimo, Gabião e Enrocamento',
+    desc: 'Blocos densos de rocha sã (2,68 g/cm³) para estruturas de gravidade e drenagem.',
+    rec: 'Pedra de Mão',
+    href: '/materiais/pedra-de-mao'
+  }
+] as const;
+
 export default function HomePage() {
+  const materialPrices = getConfiguredMaterialPrices();
+
   return (
     <>
       <JsonLd data={buildItemListSchema()} />
-      <section className={s.hero}>
+
+      <section className={s.homeHero}>
         <div className={s.heroMedia} aria-hidden="true">
           <Image
             src="/assets/images/hero-infrastructure.jpg"
@@ -25,296 +99,278 @@ export default function HomePage() {
           <div className={s.heroGridlines} />
         </div>
 
-        <div className={`${s.container} ${s.heroInner}`}>
-          <div className={s.heroContent}>
+        <div className={`${s.container} ${s.homeHeroInner}`}>
+          <div className={s.homeHeroCopy}>
             <div className={`${s.eyebrow} ${s.eyebrowLight}`}>
-              Brasil Terra Mineração · Pirapora/MG
+              Brasil Terra Mineração · Pedreira na BR 496 (Pirapora/MG)
             </div>
-            <h1 className={s.hDisplay}>
-              Agregados minerais com rigor técnico para obras de alta exigência.
-            </h1>
-            <p className={s.heroLead}>
-              Extração própria de Arenito Arcósio, beneficiamento em múltiplos estágios e
-              fornecimento direto para concreteiras, pavimentação, terraplenagem e grandes obras de
-              infraestrutura.
+            <h1>Brita, cascalho e pó de pedra direto da pedreira em m³.</h1>
+            <p className={s.homeHeroLead}>
+              Extração própria de Arenito Arcósio no Km 4,5 da BR 496: fornecimento sem
+              intermediários da construção residencial às concreteiras, pré-moldados e pavimentação
+              no Norte de Minas.
             </p>
-            <div className={s.heroActions}>
-              <Link className={`${s.btn} ${s.btnPrimary} ${s.btnLg}`} href="/materiais">
-                Explorar catálogo técnico →
+            <div className={s.homeHeroActions}>
+              <Link className={`${s.btn} ${s.btnPrimary}`} href="/contato#cotacao">
+                Montar orçamento com prévia →
               </Link>
-              <Link className={`${s.btn} ${s.btnGhostLight} ${s.btnLg}`} href="/contato#cotacao">
-                Solicitar orçamento em m³
+              <TechChatTriggerButton
+                label="Qual pedra usar? Pergunte no Chat"
+                variant="ghostLight"
+                fullWidth={false}
+              />
+              <Link className={`${s.btn} ${s.btnGhostLight}`} href="/calculadora">
+                Calcular m³ e área
               </Link>
             </div>
           </div>
 
-          <aside className={s.heroPanel} aria-label="Resumo operacional">
-            <div className={s.heroPanelTag}>
-              <span>Parâmetros da Operação</span>
-              <span>BR-496 · KM 4,5</span>
+          <aside className={s.homeHeroHub} aria-label="Tabela rápida de materiais e valores">
+            <div className={s.homeHeroHubHead}>
+              <span>Retirada na Pedreira · BR 496</span>
+              <span>● Desconto À Vista</span>
             </div>
-            <div className={s.heroSpecs}>
-              <div className={s.heroSpecItem}>
-                <span className={s.heroSpecLabel}>Origem Mineral</span>
-                <span className={s.heroSpecValue}>Jazida própria de Arenito Arcósio</span>
-              </div>
-              <div className={s.heroSpecItem}>
-                <span className={s.heroSpecLabel}>Planta de Beneficiamento</span>
-                <span className={s.heroSpecValue}>
-                  Britagem primária, cônica, rebritagem e peneiramento classificatório
-                </span>
-              </div>
-              <div className={s.heroSpecItem}>
-                <span className={s.heroSpecLabel}>Controle Laboratorial</span>
-                <span className={s.heroSpecValue}>
-                  Parâmetros ensaiados (referências ABNT, DNIT e DNER)
-                </span>
-              </div>
-              <div className={s.heroSpecItem}>
-                <span className={s.heroSpecLabel}>Comercialização</span>
-                <span className={s.heroSpecValue}>Fornecimento em m³ · Atendimento direto</span>
-              </div>
+
+            <div className={s.homeHeroHubList}>
+              {MATERIALS.map((mat) => {
+                const tier = materialPrices[mat.slug];
+                const discount = getDiscountInfo(tier?.avista, tier?.cartao);
+                return (
+                  <Link
+                    className={s.homeHeroHubRow}
+                    href={`/contato?material=${mat.slug}#cotacao`}
+                    key={mat.slug}
+                  >
+                    <span className={s.homeHeroThumb}>
+                      <Image src={mat.image} alt={mat.imageAlt} fill sizes="36px" quality={60} />
+                    </span>
+                    <span className={s.homeHeroMatInfo}>
+                      <strong>{mat.name}</strong>
+                      <small>
+                        {mat.factor
+                          ? `Fator ${formatPtNumber(mat.factor)} t/m³`
+                          : mat.otherShortSpec}
+                      </small>
+                    </span>
+                    <span className={s.homeHeroMatPrice}>
+                      <strong>
+                        {discount.hasDiscount && tier?.cartao ? (
+                          <>
+                            <s className={s.priceStrikeDark} style={{ marginRight: '0.35rem', fontSize: '0.72rem' }}>
+                              {formatBrl(tier.cartao, true)}
+                            </s>
+                            {formatBrl(tier.avista!, true)}/m³
+                          </>
+                        ) : tier?.avista ? (
+                          `${formatBrl(tier.avista, true)}/m³`
+                        ) : (
+                          'Sob consulta'
+                        )}
+                      </strong>
+                      <small>
+                        {discount.hasDiscount
+                          ? `À vista (-${discount.discountPct}% Pix/Din.)`
+                          : tier?.avista
+                          ? 'À vista na pedreira'
+                          : 'Cotar volume →'}
+                      </small>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className={s.homeHeroHubFoot}>
+              <span>Clique em um material para simular seu pedido.</span>
+              <Link href="/materiais">Ver catálogo →</Link>
             </div>
           </aside>
         </div>
-        <span className={s.heroCaption}>Imagem conceitual de aplicação em infraestrutura</span>
       </section>
 
-      <section className={s.metricsBar} aria-label="Diferenciais operacionais">
-        <div className={`${s.container} ${s.metricsGrid}`}>
-          <div className={s.metricCell}>
-            <span className={s.metricCode}>01 / Portfólio Principal</span>
-            <strong className={s.metricTitle}>05 Agregados Padronizados</strong>
-            <span className={s.metricDesc}>
-              Pó de Pedra, Brita 0, Brita 1, Bica Corrida e Pedra de Mão.
-            </span>
-          </div>
-          <div className={s.metricCell}>
-            <span className={s.metricCode}>02 / Processo Industrial</span>
-            <strong className={s.metricTitle}>Múltiplos Estágios</strong>
-            <span className={s.metricDesc}>
-              Regularidade granulométrica e controle do índice de forma.
-            </span>
-          </div>
-          <div className={s.metricCell}>
-            <span className={s.metricCode}>03 / Rastreabilidade</span>
-            <strong className={s.metricTitle}>Laudos Documentados</strong>
-            <span className={s.metricDesc}>
-              Ensaios realizados por laboratórios especializados (Qualytec e Solocap).
-            </span>
-          </div>
-          <div className={s.metricCell}>
-            <span className={s.metricCode}>04 / Logística Regional</span>
-            <strong className={s.metricTitle}>Pirapora e Região</strong>
-            <a
-              className={s.metricDesc}
-              href={COMPANY.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
-            >
-              Rodovia BR 496 — Km 4,5 Margem Esquerda ↗
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${s.section} ${s.sectionMist}`} id="materiais">
+      <section className={`${s.aboutOverviewSection} ${s.sectionMist}`} id="materiais">
         <div className={s.container}>
-          <div className={s.sectionHeader}>
+          <div className={s.aboutKpiWrap}>
+            <div className={s.aboutKpiGrid}>
+              {HOME_KPIS.map((kpi) => (
+                <div className={s.aboutKpiCard} key={kpi.code}>
+                  <span className={s.aboutKpiCode}>{kpi.code}</span>
+                  <strong className={s.aboutKpiTitle}>{kpi.title}</strong>
+                  <span className={s.aboutKpiDesc}>{kpi.desc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className={s.aboutSectionHeadCompact}>
             <div className={s.sectionHeaderMain}>
               <div className={s.eyebrow}>Linha Principal de Fornecimento</div>
-              <h2 className={s.hSection}>O agregado dimensionado para cada etapa do seu projeto.</h2>
-            </div>
-            <p className={s.sectionHeaderAside}>
-              Filtre pela aplicação da sua obra para identificar rapidamente os materiais indicados
-              e consulte as fichas técnicas individuais.
-            </p>
-          </div>
-          <MaterialCatalog variant="home" />
-        </div>
-      </section>
-
-      <section className={s.section} id="operacao">
-        <div className={`${s.container} ${s.splitGrid}`}>
-          <div>
-            <div className={s.eyebrow}>A Brasil Terra Mineração</div>
-            <h2 className={s.hSection}>Força mineral na origem. Clareza e seriedade na entrega.</h2>
-            <p className={s.lead} style={{ marginTop: '1.15rem' }}>
-              Atuamos na extração própria e no beneficiamento industrial de Arenito Arcósio em
-              Pirapora/MG, atendendo obras que exigem regularidade física, constância de
-              fornecimento e interlocução comercial direta.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '1.85rem' }}>
-              <Link className={`${s.btn} ${s.btnNavy}`} href="/empresa">
-                Conhecer estrutura operacional →
-              </Link>
-              <Link className={`${s.btn} ${s.btnOutline}`} href="/qualidade">
-                Ver dados de controle técnico
-              </Link>
-            </div>
-          </div>
-
-          <div className={s.featureList}>
-            <div className={s.featureItem}>
-              <span className={s.featureIcon}>01</span>
-              <div>
-                <strong>Extração Própria de Arenito Arcósio</strong>
-                <span>
-                  Controle direto desde a lavra na Rodovia BR 496 (Km 4,5), garantindo
-                  rastreabilidade geológica do agregado.
-                </span>
-              </div>
-            </div>
-            <div className={s.featureItem}>
-              <span className={s.featureIcon}>02</span>
-              <div>
-                <strong>Circuito Completo de Britagem e Rebrita</strong>
-                <span>
-                  Britagem primária, britagem cônica, rebritagem e peneiramento vibratório
-                  classificatório para controle de granulometria e forma.
-                </span>
-              </div>
-            </div>
-            <div className={s.featureItem}>
-              <span className={s.featureIcon}>03</span>
-              <div>
-                <strong>Atendimento Comercial Sem Intermediários</strong>
-                <span>
-                  Contato ágil pelo WhatsApp e canais corporativos para consulta de volumes em m³,
-                  retirada ou programação de fornecimento.
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${s.section} ${s.sectionNavy}`}>
-        <div className={s.container}>
-          <div className={s.sectionHeader}>
-            <div className={s.sectionHeaderMain}>
-              <div className={`${s.eyebrow} ${s.eyebrowLight}`}>Planta de Beneficiamento</div>
-              <h2 className={s.hSection}>
-                Beneficiamento em múltiplos estágios para consistência granulométrica.
+              <h2 className={s.aboutIntroTitle}>
+                Escolha o agregado ideal para a sua etapa de obra.
               </h2>
             </div>
-            <p className={s.sectionHeaderAside} style={{ color: 'var(--slate-300)' }}>
-              Cada etapa do circuito industrial foi configurada para entregar geometria adequada dos
-              grãos, limpeza do material fino e separação precisa por faixa.
+            <p className={s.sectionHeaderAside}>
+              Amostras reais produzidas na nossa planta em Pirapora/MG, vendidas em m³ com valores
+              claros para retirada à vista ou no cartão.
             </p>
           </div>
 
-          <div className={s.processGrid}>
-            <div className={s.processStep}>
-              <div className={s.processNum}>ETAPA 01</div>
-              <h3>Lavra Própria</h3>
-              <p>Extração controlada de Arenito Arcósio com seleção de rocha sã de alta densidade (2,680 g/cm³).</p>
+          <MaterialCatalog variant="catalog" prices={materialPrices} />
+        </div>
+      </section>
+
+      <section className={`${s.aboutSectionCompact} ${s.sectionNavy}`}>
+        <div className={s.container}>
+          <div className={s.aboutSectionHeadCompact}>
+            <div className={s.sectionHeaderMain}>
+              <div className={`${s.eyebrow} ${s.eyebrowLight}`}>Guia Rápido de Escolha</div>
+              <h2 className={s.hSection}>Qual pedra usar em cada serviço?</h2>
             </div>
-            <div className={s.processStep}>
-              <div className={s.processNum}>ETAPA 02</div>
-              <h3>Britagem Primária</h3>
-              <p>Redução inicial dos blocos brutos provenientes da frente de lavra para alimentação contínua.</p>
+            <p className={s.sectionHeaderAside} style={{ color: 'var(--slate-300)' }}>
+              Consulte as indicações mais frequentes ou tire sua dúvida na hora pelo nosso Chat.
+            </p>
+          </div>
+
+          <div className={s.homeDarkGuideGrid}>
+            {HOME_QUICK_GUIDE.map((item) => (
+              <Link className={s.homeDarkGuideCard} href={item.href} key={item.title}>
+                <small>{item.tag}</small>
+                <strong>{item.title}</strong>
+                <p>{item.desc}</p>
+                <span className={s.homeDarkGuideRec}>
+                  <span>Indicada: {item.rec}</span>
+                  <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className={s.homeToolsBar}>
+            <div className={s.homeToolItem}>
+              <div>
+                <small>Ferramenta 01</small>
+                <strong>Calcular área (m² × cm) e peso</strong>
+              </div>
+              <Link className={`${s.btn} ${s.btnGhostLight} ${s.btnSm}`} href="/calculadora">
+                Calculadora →
+              </Link>
             </div>
-            <div className={s.processStep}>
-              <div className={s.processNum}>ETAPA 03</div>
-              <h3>Britagem Cônica</h3>
-              <p>Cominuição secundária focada em ganho de cubicidade e estabilidade mecânica.</p>
+
+            <div className={s.homeToolItem}>
+              <div>
+                <small>Ferramenta 02</small>
+                <strong>Tira-dúvidas da obra e laudos</strong>
+              </div>
+              <TechChatTriggerButton
+                label="Abrir Chat"
+                variant="primary"
+                fullWidth={false}
+              />
             </div>
-            <div className={s.processStep}>
-              <div className={s.processNum}>ETAPA 04</div>
-              <h3>Rebritagem</h3>
-              <p>Refinamento controlado para produção de Brita 0 e Pó de Pedra com EA de 91,2%.</p>
-            </div>
-            <div className={s.processStep}>
-              <div className={s.processNum}>ETAPA 05</div>
-              <h3>Peneiramento Vibratório</h3>
-              <p>Classificação final em peneiras vibratórias e pilhas padronizadas para expedição em m³.</p>
+
+            <div className={s.homeToolItem}>
+              <div>
+                <small>Ferramenta 03</small>
+                <strong>Simular pedido à vista e cartão</strong>
+              </div>
+              <Link className={`${s.btn} ${s.btnGhostLight} ${s.btnSm}`} href="/contato#cotacao">
+                Orçamento →
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className={s.section} id="estudos">
+      <section className={s.aboutSectionCompact} id="operacao">
         <div className={s.container}>
-          <div className={s.sectionHeader}>
+          <div className={s.aboutSectionHeadCompact}>
             <div className={s.sectionHeaderMain}>
-              <div className={s.eyebrow}>Controle Técnico &amp; Ensaios</div>
-              <h2 className={s.hSection}>Dados laboratoriais que respaldam decisões de engenharia.</h2>
+              <div className={s.eyebrow}>Estrutura &amp; Confiança</div>
+              <h2 className={s.aboutIntroTitle}>
+                Por que comprar direto da Pedreira Brasil Terra?
+              </h2>
             </div>
             <p className={s.sectionHeaderAside}>
-              Consulte os resultados documentados de abrasão, índice de forma, equivalente de areia
-              e massa específica dos nossos agregados.
+              Rastreabilidade desde a frente de lavra até o carregamento em metros cúbicos.
             </p>
           </div>
 
           <div className={s.cardsGrid3}>
-            <article className={s.infoCard}>
-              <span className={s.infoCardTag}>Laudo Qualytec · Abr/2024</span>
-              <h3>Desempenho físico da Brita 0 e Brita 1</h3>
+            <article className={`${s.infoCard} ${s.infoCardCompact}`}>
+              <span className={s.infoCardTag}>Operação Verticalizada</span>
+              <h3>Pedreira própria e britagem em 5 estágios</h3>
               <p>
-                Ensaios demonstram índice de forma de 0,83 e abrasão Los Angeles de 38,4% na Brita
-                0; e índice de forma de 0,78 com abrasão de 36,6% na Brita 1.
+                Lavra própria de Arenito Arcósio, britagem primária, cônica, rebritagem e
+                peneiramento classificatório garantindo constância lote a lote.
+              </p>
+              <Link className={s.infoCardFooter} href="/empresa">
+                <span>Conhecer a estrutura na BR 496</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+
+            <article className={`${s.infoCard} ${s.infoCardCompact}`}>
+              <span className={s.infoCardTag}>04 Estudos Documentados</span>
+              <h3>Laudos ABNT &amp; DNIT e traços até 30+ MPa</h3>
+              <p>
+                Cubicidade dupla (0,78–0,83 DNIT e 1,9–2,2 ABNT), Equivalente de Areia de 91,2% no
+                Pó de Pedra e dosagens reais de concreto bombeável.
               </p>
               <Link className={s.infoCardFooter} href="/qualidade">
-                <span>Analisar parâmetros completos</span>
+                <span>Ver matriz completa de ensaios</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </article>
 
-            <article className={s.infoCard}>
-              <span className={s.infoCardTag}>Pavimentação &amp; Artefatos</span>
-              <h3>Pureza do Pó de Pedra: Equivalente de Areia de 91,2%</h3>
+            <article className={`${s.infoCard} ${s.infoCardCompact}`}>
+              <span className={s.infoCardTag}>Logística Norte de Minas</span>
+              <h3>Retirada rápida ou entrega programada</h3>
               <p>
-                Indicador elevado de limpeza e baixa presença de finos plásticos nocivos,
-                favorecendo aderência em misturas asfálticas, pré-moldados e assentamento.
+                Localização estratégica no Km 4,5 da BR 496 para atender Pirapora, Buritizeiro,
+                Várzea da Palma, Lassance e obras em toda a região.
               </p>
-              <Link className={s.infoCardFooter} href="/materiais/po-de-pedra">
-                <span>Ver ficha do Pó de Pedra</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-
-            <article className={s.infoCard}>
-              <span className={s.infoCardTag}>Laudo Solocap · Rocha Sã</span>
-              <h3>Densidade e integridade da Pedra de Mão</h3>
-              <p>
-                Massa específica aparente de 2,680 g/cm³, absorção de água de apenas 0,67% e perda
-                ao choque de 4,2% para obras pesadas de contenção e drenagem.
-              </p>
-              <Link className={s.infoCardFooter} href="/materiais/pedra-de-mao">
-                <span>Ver ficha da Pedra de Mão</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+              <a
+                className={s.infoCardFooter}
+                href={COMPANY.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Abrir rota no Google Maps</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </article>
           </div>
-        </div>
-      </section>
 
-      <section className={s.ctaBanner}>
-        <div className={`${s.container} ${s.ctaInner}`}>
-          <div className={s.ctaCopy}>
-            <div className={`${s.eyebrow} ${s.eyebrowLight}`}>Atendimento Comercial Direto</div>
-            <h2 className={s.hSection}>
-              Precisa programar fornecimento ou validar o agregado ideal para sua obra?
-            </h2>
-            <p>
-              Fale diretamente com o setor comercial da Brasil Terra Mineração para consultar
-              disponibilidade atual, volumes em m³ e logística em Pirapora e região.
-            </p>
-          </div>
-          <div className={s.ctaActions}>
-            <a
-              className={`${s.btn} ${s.btnPrimary} ${s.btnLg}`}
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Conversar no WhatsApp →
-            </a>
-            <Link className={`${s.btn} ${s.btnGhostLight} ${s.btnLg}`} href="/contato#cotacao">
-              Formulário de Cotação
-            </Link>
+          <div className={s.aboutUnitBar}>
+            <div>
+              <div className={s.eyebrow} style={{ marginBottom: '0.45rem' }}>
+                Atendimento Direto da Pedreira
+              </div>
+              <h3 className={s.hCard}>
+                Pronto para simular valores ou agendar carregamento em m³?
+              </h3>
+              <p style={{ color: 'var(--slate-600)', fontSize: '0.9rem', marginTop: '0.4rem' }}>
+                {COMPANY.addressLine1} · {COMPANY.addressLine2} · Tel./WhatsApp{' '}
+                <strong>{COMPANY.phoneDisplay}</strong>
+              </p>
+            </div>
+
+            <div className={s.aboutUnitActions} style={{ marginTop: 0, justifyContent: 'flex-end' }}>
+              <a
+                className={`${s.btn} ${s.contactQuickWa}`}
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Falar no WhatsApp
+              </a>
+              <Link className={`${s.btn} ${s.btnPrimary}`} href="/contato#cotacao">
+                Montar orçamento →
+              </Link>
+              <a className={`${s.btn} ${s.btnOutline}`} href={COMPANY.phoneHref}>
+                Ligar {COMPANY.phoneDisplay}
+              </a>
+            </div>
           </div>
         </div>
       </section>
