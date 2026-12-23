@@ -327,12 +327,12 @@ export const MATERIALS: MaterialItem[] = [
     shortDesc:
       'Composição bem graduada de britas e finos de britagem para elevada compactação mecânica em bases, sub-bases, pátios e rodovias.',
     heroLead:
-      'Mistura graduada de britas e finos de britagem ("cascalho britado") que trava firme sob compactação em estradas, acessos, galpões e pátios pesados.',
+      'Composição graduada de britas puras e finos de britagem que trava firme sob compactação em bases, estradas, acessos, galpões e pátios pesados.',
     overviewTitle: 'Estabilidade estrutural e fechamento de vazios na compactação.',
     overviewText:
-      'Comercializada em m³, a Bica Corrida reúne pedras graúdas, médias e pó de pedra na mesma carga. Quando umedecida e compactada com rolo ou sapo mecânico, forma uma camada sólida que não espalha sob pneus de caminhões.',
+      'Comercializada em m³, a Bica Corrida reúne pedras graúdas, médias e pó de pedra de rocha sã na mesma carga. Quando umedecida e compactada com rolo ou sapo mecânico, forma uma camada sólida que não espalha sob pneus de caminhões.',
     practicalGuide: {
-      popularName: 'Cascalho britado / Brita graduada com pó para compactar',
+      popularName: 'Brita graduada / Mistura de britas puras com pó para compactar',
       idealFor:
         'Pátios de caminhões e máquinas, entradas de chácaras e fazendas, estradas rurais, bases embaixo de asfalto ou calçamento e aterro firme de galpões.',
       whenPickOther:
@@ -348,7 +348,7 @@ export const MATERIALS: MaterialItem[] = [
       { label: 'Fator', value: formatFactorLabel(MATERIAL_FACTORS['bica-corrida']) }
     ],
     datasheet: [
-      { label: 'Categoria', value: 'Agregado graduado misto (cascalho britado)' },
+      { label: 'Categoria', value: 'Agregado graduado misto (brita pura graduada)' },
       { label: 'Composição Física', value: 'Britas graúdas/médias + finos de Arenito Arcósio' },
       { label: 'Comportamento em Obra', value: 'Alto travamento sob compactação mecânica' },
       { label: 'Pureza da Fração Fina', value: 'Isenta de barro plástico (ref. EA 91,2%)' },
@@ -370,7 +370,7 @@ export const MATERIALS: MaterialItem[] = [
         tag: 'Aplicação 02',
         title: 'Pátios Logísticos e Estradas Rurais',
         description:
-          'Cascalhamento e revestimento primário firme para tráfego de carretas, máquinas agrícolas, acessos de fazendas e pátios de manobra.'
+          'Revestimento primário firme e estabilização para tráfego de carretas, máquinas agrícolas, acessos de fazendas e pátios de manobra.'
       },
       {
         tag: 'Aplicação 03',

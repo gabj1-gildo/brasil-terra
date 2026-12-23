@@ -257,9 +257,41 @@ export function buildCommercialQuoteResponse(
   contextMaterialSlug?: CanonicalMaterialEntity,
   allConfiguredPrices?: Record<MaterialFactorSlug, MaterialPriceTier>
 ): ChatResponsePayload {
+  const asksAboutCascalho = /\bcascalh\w*\b/.test(query.normalized);
   const explicitSlug = query.materials.find(
     (m): m is Exclude<CanonicalMaterialEntity, 'rocha-matriz'> => m !== 'rocha-matriz'
   );
+
+  if (asksAboutCascalho && !explicitSlug) {
+    return {
+      id: 'commercial-no-cascalho-only-brita',
+      title: '',
+      answerParagraphs: [
+        `Não trabalhamos com cascalho — **trabalhamos apenas com brita pura**, produzida a partir da britagem de rocha sã (**Arenito Arcósio**) em nossa pedreira, 100% livre de terra e barro.`,
+        `Fornecemos **Pó de Pedra**, **Brita 0 (Pedrisco)**, **Brita 1**, **Bica Corrida** (brita graduada pura para bases, pátios e estradas) e **Pedra de Mão**. Deseja conferir os valores por m³ das nossas britas?`
+      ],
+      followUpQuestions: [
+        'Ver preços de todos os materiais da pedreira',
+        'Para que serve a Bica Corrida na prática?',
+        'Qual a diferença entre Brita 0 e Brita 1?'
+      ],
+      actions: [
+        {
+          label: 'Ver Catálogo de Britas',
+          href: '/materiais',
+          variant: 'outline'
+        },
+        {
+          label: 'Falar no WhatsApp Comercial',
+          href: buildWhatsAppUrl(),
+          variant: 'whatsapp',
+          external: true
+        }
+      ],
+      confidence: 'high'
+    };
+  }
+
   // Se o usuário pediu "tabela de preços / preços dos materiais" no plural, mostra a tabela geral
   const asksAllPrices =
     !explicitSlug &&

@@ -121,7 +121,7 @@ const SECTORS = [
   {
     tag: 'Setor 04',
     title: 'Agronegócio & Estradas Rurais',
-    desc: 'Cascalhamento e reforço estrutural de estradas vicinais, pátios de máquinas pesadas, silos, currais e passagens molhadas.',
+    desc: 'Revestimento primário e reforço estrutural de estradas vicinais, pátios de máquinas pesadas, silos, currais e passagens molhadas.',
     materials: 'Bica Corrida · Pedra de Mão'
   }
 ] as const;

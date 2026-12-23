@@ -93,8 +93,8 @@ export const KNOWLEDGE_CARDS: KnowledgeCard[] = [
       'Quais produtos vocês vendem na pedreira?'
     ],
     answerParagraphs: [
-      `A **${COMPANY.name}** realiza extração própria de **${COMPANY.rockType}** em Pirapora/MG (${COMPANY.addressShort}) e beneficia 5 agregados principais comercializados em **metros cúbicos (m³)**, com parâmetros físicos respaldados por 4 estudos laboratoriais:`,
-      `Da fração mais fina à mais graúda: **Pó de Pedra**, **Brita 0 (Pedrisco)**, **Brita 1**, **Bica Corrida (Cascalho Graduado)** e **Pedra de Mão**.`
+      `A **${COMPANY.name}** realiza extração própria de **${COMPANY.rockType}** em Pirapora/MG (${COMPANY.addressShort}) e beneficia 5 agregados principais de **brita pura** comercializados em **metros cúbicos (m³)**, com parâmetros físicos respaldados por 4 estudos laboratoriais:`,
+      `Da fração mais fina à mais graúda: **Pó de Pedra**, **Brita 0 (Pedrisco)**, **Brita 1**, **Bica Corrida** e **Pedra de Mão**.`
     ],
     table: {
       caption: 'Linha principal de agregados Brasil Terra Mineração',
@@ -354,25 +354,24 @@ export const KNOWLEDGE_CARDS: KnowledgeCard[] = [
   {
     id: 'ficha-bica-corrida',
     category: 'materiais',
-    title: 'Bica Corrida / Cascalho Britado Graduado',
+    title: 'Bica Corrida — Brita Graduada Pura',
     materials: ['bica-corrida'],
     topics: ['pavimentacao-base'],
     keywords: [
       'bica corrida',
-      'cascalho',
       'bgs',
       'base graduada',
-      'cascalhamento',
+      'brita graduada',
       'ficha bica corrida'
     ],
     questionVariants: [
       'Para que serve a Bica Corrida na prática?',
       'Quais as especificações de laudo de Bica Corrida?',
       'Ver ficha completa de ensaios de Bica Corrida',
-      'Para que serve a Bica Corrida (cascalho para estrada e pátio)?'
+      'Para que serve a Bica Corrida para estrada e pátio?'
     ],
     answerParagraphs: [
-      `**Em resumo simples:** a **Bica Corrida** é o nosso cascalho de pedra britada que já vem **misturado na medida certa** (pedras médias + pedrisco + pó de pedra). Quando espalhada no chão e socada/compactada, o pó fecha todos os buracos entre as pedras e forma um **chão duro, firme e nivelado** — ideal para **estradas de fazenda/sítio, pátios de caminhões, estacionamentos de carros e bases de piso**, sem virar lama na chuva porque não tem barro.`,
+      `**Em resumo simples:** a **Bica Corrida** é uma mistura de **brita pura graduada** na medida certa (britas + pedrisco + pó de pedra de rocha sã). Quando espalhada no chão e compactada, o pó de pedra fecha todos os vãos entre as britas e forma um **chão duro, firme e nivelado** — ideal para **estradas de fazenda/sítio, pátios de caminhões, estacionamentos e bases de piso**, sem virar lama na chuva porque não tem terra nem argila.`,
       `**Dados técnicos (para engenharia):** rocha britada com desgaste **Los Angeles de 36,6%–38,4%** (atende com folga ao limite **≤ 55%** da norma **DNIT 141/2022-ES** para base granular) e finos não plásticos com **Equivalente de Areia de 91,2%**.`
     ],
     highlights: [
@@ -1105,12 +1104,11 @@ export const KNOWLEDGE_CARDS: KnowledgeCard[] = [
       'acesso',
       'loteamento',
       'terraplenagem',
-      'dnit 141',
-      'cascalhar'
+      'dnit 141'
     ],
     questionVariants: [
       'Qual material usar para base de estrada e pátio de caminhões?',
-      'Qual o melhor material para cascalhar estrada, estacionamento ou pátio logístico?'
+      'Qual o melhor material para revestir estrada, estacionamento ou pátio logístico?'
     ],
     answerParagraphs: [
       `O material mais indicado é a **Bica Corrida** — ou composições graduadas sob medida entre **Brita 1, Brita 0 e Pó de Pedra**.`,

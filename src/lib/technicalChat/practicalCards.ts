@@ -503,11 +503,11 @@ export const PRACTICAL_JOBSITE_CARDS: KnowledgeCard[] = [
       'Qual material usar para piso de curral e silo?'
     ],
     answerParagraphs: [
-      `• **Para acabar com atoleiro e lama em estrada de fazenda, entrada de sítio ou mata-burro:** o material certo é a **Bica Corrida** (nosso cascalho britado). Diferente de cascalho comum de barranco que tem argila, a Bica Corrida é pura pedra moída misturada com pedrisco e pó de pedra — quando os carros/máquinas passam por cima, ela trava dura e **não vira lama na chuva**.`,
+      `• **Para acabar com atoleiro e lama em estrada de fazenda, entrada de sítio ou mata-burro:** o material certo é a **Bica Corrida** (brita pura graduada com pedrisco e pó de pedra, 100% livre de barro e argila). Quando os carros e máquinas passam por cima, ela trava dura e **não vira lama na chuva**.`,
       `• **Para piso concretado de curral, cocheira ou silo:** faça a base firme com **Bica Corrida** e bata o concreto por cima usando **Brita 1 + Brita 0**.`
     ],
     followUpQuestions: [
-      'Quanto gasto para cascalhar 200 m² de estrada com 10 cm de altura?',
+      'Quanto gasto para cobrir 200 m² de estrada com 10 cm de Bica Corrida?',
       'Quanto pesa 25 m³ de Bica Corrida?',
       'Vocês entregam na região de Pirapora?'
     ],
@@ -515,6 +515,42 @@ export const PRACTICAL_JOBSITE_CARDS: KnowledgeCard[] = [
       {
         label: 'Cotar Bica Corrida no WhatsApp',
         href: buildWhatsAppUrl(MATERIALS[3].whatsappConsultText),
+        variant: 'whatsapp',
+        external: true
+      }
+    ]
+  },
+
+  {
+    id: 'comercial-apenas-brita-pura',
+    category: 'materiais',
+    title: 'Trabalhamos Apenas com Brita Pura',
+    materials: ['bica-corrida', 'brita-1', 'brita-0'],
+    topics: ['comercial-logistica', 'pavimentacao-base'],
+    keywords: ['cascalho', 'cascalhos', 'cascalheira', 'cascalhar', 'cascalhamento'],
+    questionVariants: [
+      'Vocês vendem cascalho?',
+      'Tem cascalho para estrada ou obra?',
+      'Vocês fornecem cascalho?'
+    ],
+    answerParagraphs: [
+      `Não trabalhamos com cascalho — **trabalhamos apenas com brita pura**, extraída e beneficiada de rocha sã (**Arenito Arcósio**) na nossa pedreira, 100% livre de terra e barro.`,
+      `Em nossa linha fornecemos **Pó de Pedra**, **Brita 0 (Pedrisco)**, **Brita 1**, **Bica Corrida** (mistura de britas puras com pó de pedra para compactação firme em bases, pátios e estradas) e **Pedra de Mão**.`
+    ],
+    followUpQuestions: [
+      'Para que serve a Bica Corrida na prática?',
+      'Ver preços de todos os materiais da pedreira',
+      'Qual a diferença entre Brita 0 e Brita 1?'
+    ],
+    actions: [
+      {
+        label: 'Ver Catálogo de Britas',
+        href: '/materiais',
+        variant: 'primary'
+      },
+      {
+        label: 'Falar no WhatsApp Comercial',
+        href: buildWhatsAppUrl(),
         variant: 'whatsapp',
         external: true
       }

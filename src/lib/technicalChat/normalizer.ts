@@ -176,7 +176,6 @@ export function stemPtToken(token: string): string {
 
 const CANONICAL_TOKEN_SYNONYMS: Record<string, string[]> = {
   pedrisco: ['brita', '0'],
-  cascalho: ['bica', 'corrida', 'base'],
   rachao: ['pedra', 'mao', 'enrocamento'],
   gabiao: ['pedra', 'mao', 'contencao'],
   gabioes: ['pedra', 'mao', 'contencao'],
@@ -300,7 +299,6 @@ const MATERIAL_PATTERNS: { entity: CanonicalMaterialEntity; patterns: RegExp[] }
     entity: 'bica-corrida',
     patterns: [
       /\bbica(\s+corrida)?\b/,
-      /\bcascalhos?\b/,
       /\bbgs\b/,
       /\bbrita\s+graduada\b/,
       /\bmacadame\b/,

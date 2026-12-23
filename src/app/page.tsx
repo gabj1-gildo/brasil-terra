@@ -58,7 +58,7 @@ const HOME_QUICK_GUIDE = [
     tag: 'Tráfego Pesado',
     title: 'Pátio de Caminhões, Garagem e Estrada',
     desc: 'Britas + finos que fecham os vazios na compactação e não afundam sob carga.',
-    rec: 'Bica Corrida (Cascalho)',
+    rec: 'Bica Corrida',
     href: '/materiais/bica-corrida'
   },
   {
@@ -102,13 +102,13 @@ export default function HomePage() {
         <div className={`${s.container} ${s.homeHeroInner}`}>
           <div className={s.homeHeroCopy}>
             <div className={`${s.eyebrow} ${s.eyebrowLight}`}>
-              Brasil Terra Mineração · Pedreira na BR 496 (Pirapora/MG)
+              Brasil Terra Mineração · Pirapora/MG
             </div>
-            <h1>Brita, cascalho e pó de pedra direto da pedreira em m³.</h1>
+            <h1>Agregados minerais com rigor técnico para obras de alta exigência.</h1>
             <p className={s.homeHeroLead}>
-              Extração própria de Arenito Arcósio no Km 4,5 da BR 496: fornecimento sem
-              intermediários da construção residencial às concreteiras, pré-moldados e pavimentação
-              no Norte de Minas.
+              Extração própria de Arenito Arcósio, beneficiamento em múltiplos estágios e
+              fornecimento direto para concreteiras, pavimentação, terraplenagem e grandes obras de
+              infraestrutura.
             </p>
             <div className={s.homeHeroActions}>
               <Link className={`${s.btn} ${s.btnPrimary}`} href="/contato#cotacao">

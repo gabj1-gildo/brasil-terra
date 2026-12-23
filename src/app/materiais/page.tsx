@@ -15,14 +15,12 @@ import s from '@/styles/site.module.css';
 export const metadata: Metadata = {
   title: 'Brita 0, Brita 1, Pó de Pedra, Bica Corrida e Pedra de Mão | Pirapora/MG',
   description:
-    'Catálogo de brita, cascalho e agregados minerais em Pirapora/MG: Pó de Pedra, Brita 0 (pedrisco), Brita 1, Bica Corrida e Pedra de Mão em m³ direto da pedreira com prévia de valores.',
+    'Catálogo de brita e agregados minerais em Pirapora/MG: Pó de Pedra, Brita 0 (pedrisco), Brita 1, Bica Corrida e Pedra de Mão em m³ direto da pedreira com prévia de valores.',
   keywords: [
     'brita Pirapora',
     'brita 0',
     'brita 0 Pirapora',
     'brita 1 Pirapora',
-    'cascalho',
-    'cascalho Pirapora',
     'pedra britada Pirapora',
     'pedrisco Pirapora',
     'catálogo de brita Pirapora',
@@ -60,7 +58,7 @@ const QUICK_JOBSITE_GUIDE = [
     context: 'Tráfego Pesado & Compactação',
     title: 'Pátio de Caminhões, Garagem e Estrada',
     desc: 'Mistura de britas + finos que trava quando compactada e aguenta peso sem afundar.',
-    rec: 'Bica Corrida (Cascalho)',
+    rec: 'Bica Corrida',
     href: '/materiais/bica-corrida'
   },
   {

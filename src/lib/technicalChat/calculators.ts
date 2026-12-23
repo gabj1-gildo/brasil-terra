@@ -139,7 +139,7 @@ export function tryResolveAreaThicknessCalculation(
 
   // Caso A: Base / Pátio / Estrada / Paver / Canteiro (agregado solto/compactado, não concreto)
   const isLooseOrCompactedLayer =
-    /\b(bica|cascalho|estrada|patio|estacionamento|pavers?|bloquetes?|assentamento|jardim|canteiro|forracao|po\s+de\s+pedra)\b/.test(
+    /\b(bica|estrada|patio|estacionamento|pavers?|bloquetes?|assentamento|jardim|canteiro|forracao|po\s+de\s+pedra)\b/.test(
       normalized
     );
 

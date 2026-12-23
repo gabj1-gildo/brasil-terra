@@ -13,11 +13,11 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Brasil Terra Mineração | Brita, Pó de Pedra e Cascalho em Pirapora/MG',
+    default: 'Brasil Terra Mineração | Brita e Agregados Minerais em Pirapora/MG',
     template: '%s | Brasil Terra Mineração'
   },
   description:
-    'Pedreira em Pirapora/MG (BR 496 Km 4,5). Fornecimento direto de Brita 0, Brita 1, Pó de Pedra, Bica Corrida (cascalho para obras e estradas) e Pedra de Mão com laudos técnicos.',
+    'Pedreira em Pirapora/MG (BR 496 Km 4,5). Fornecimento direto de Brita 0, Brita 1, Pó de Pedra, Bica Corrida e Pedra de Mão com laudos técnicos.',
   keywords: [
     'Brasil Terra Mineração',
     'brita',
@@ -32,10 +32,7 @@ export const metadata: Metadata = {
     'pó de pedra Pirapora',
     'bica corrida',
     'bica corrida Pirapora',
-    'cascalho',
-    'cascalho Pirapora',
-    'cascalho para obra Pirapora',
-    'cascalho para estrada Pirapora',
+    'brita graduada Pirapora',
     'pedra de mão',
     'pedra de mão Pirapora',
     'pedra britada Pirapora',

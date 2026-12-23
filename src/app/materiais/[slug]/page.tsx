@@ -29,10 +29,8 @@ export async function generateMetadata({
     'bica-corrida': [
       'bica corrida',
       'bica corrida Pirapora',
-      'cascalho',
-      'cascalho Pirapora',
-      'cascalho para estrada Pirapora',
-      'cascalho para obra'
+      'brita graduada Pirapora',
+      'brita para base e pavimentação Pirapora'
     ],
     'pedra-de-mao': ['pedra de mão', 'pedra de mão Pirapora', 'rachão Pirapora', 'pedra para gabião']
   };
@@ -47,7 +45,7 @@ export async function generateMetadata({
       `${mat.name} preço m3`,
       `${mat.name} ficha técnica`,
       'brita Pirapora',
-      'cascalho Pirapora',
+      'pedra britada Pirapora',
       'Brasil Terra Mineração',
       ...(extraKeywordsBySlug[mat.slug] ?? [])
     ],
